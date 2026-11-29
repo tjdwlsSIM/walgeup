@@ -769,3 +769,15 @@ function initCarousel(root){
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.gcarousel').forEach(initCarousel);
 });
+
+/* ── 푸터 저작권 연도: 해가 바뀌면 "© 2026–2027"처럼 자동으로 늘린다 (HTML은 2026 고정) ── */
+document.addEventListener('DOMContentLoaded', () => {
+  const now = new Date().getFullYear();
+  if(now <= 2026) return;
+  document.querySelectorAll('footer').forEach(f => {
+    const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
+    for(let n = w.nextNode(); n; n = w.nextNode()){
+      if(n.nodeValue.includes('© 2026')){ n.nodeValue = n.nodeValue.replace('© 2026', '© 2026–' + now); break; }
+    }
+  });
+});
