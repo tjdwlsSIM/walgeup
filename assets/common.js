@@ -31,15 +31,24 @@ const YEAR_DATA = {
              careRate 도 2026-10-30 제5차 장기요양위원회 의결로 0.9994% 확정돼 빠졌다 */
           unconfirmed: ['uiMax', 'empRate', 'incomeTax'] }
 };
-const YEAR_DEFAULT = 2026;
+/* 기본 연도 = 오늘이 속한 해(YEAR_DATA 에 있는 범위로 제한).
+   ★ 예전에는 2026 상수였다 — 그대로 두면 2027년 1월 1일 이후에도 첫 화면이 2026년 기준으로
+     계산되고 메뉴에 "2026년 (현재)"가 남는다. 해가 바뀌면 코드 수정 없이 기본값이 넘어가게 했다. */
+const YEAR_KEYS = Object.keys(YEAR_DATA).map(Number).sort((a, b) => a - b);
+function defaultYear(){
+  const now = new Date().getFullYear();
+  return Math.min(Math.max(now, YEAR_KEYS[0]), YEAR_KEYS[YEAR_KEYS.length - 1]);
+}
 
-/* 현재 선택 연도 (sessionStorage 유지, 기본 2026). 2027만 예외 허용 */
+/* 현재 선택 연도 (sessionStorage 유지, 없으면 오늘이 속한 해) */
 function getYear(){
-  try{ return Number(sessionStorage.getItem('wgn-year')) === 2027 ? 2027 : YEAR_DEFAULT; }
-  catch(e){ return YEAR_DEFAULT; }
+  try{
+    const y = Number(sessionStorage.getItem('wgn-year'));
+    return YEAR_DATA[y] ? y : defaultYear();
+  }catch(e){ return defaultYear(); }
 }
 function setYear(y){
-  y = Number(y) === 2027 ? 2027 : YEAR_DEFAULT;
+  y = YEAR_DATA[Number(y)] ? Number(y) : defaultYear();
   try{ sessionStorage.setItem('wgn-year', String(y)); }catch(e){}
   return y;
 }
@@ -412,7 +421,8 @@ function buildYearMenu(sel){
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.year = String(yr);
-    b.textContent = yr === 2026 ? '2026년 (현재)' : '2027년 (예정)';
+    const now = new Date().getFullYear();
+    b.textContent = yr + '년' + (yr === now ? ' (현재)' : yr > now ? ' (예정)' : '');
     b.addEventListener('click', e => { e.stopPropagation(); applyYear(yr); });
     menu.appendChild(b);
   });
