@@ -530,9 +530,11 @@ function loadHtml2Canvas(){
   return h2cLoading;
 }
 
-/* ── 가이드 목록: 검색 + 페이지네이션 (guides/index.html에서만 동작) ──
+/* ── 가이드 목록: 키워드 모아 보기 + 검색 + 페이지네이션 (guides/index.html에서만 동작) ──
    · 카드는 HTML에 전부 출력돼 있고(JS 없이도 전체 노출), 여기서 화면 표시만 제어
-   · 검색 중에는 페이지네이션을 숨기고 일치 카드 전부 표시
+   · 키워드(?kw=실업급여)를 고르면 그 키워드 카드만 모아서 페이지를 나눈다.
+     주소에 남으므로 가이드 본문의 키워드 링크·공유 링크로 바로 들어올 수 있다
+   · 검색 중에는 페이지네이션을 숨기고, 선택한 키워드 안에서 일치 카드 전부 표시
    · 페이지 상태는 URL 해시(#page=2)로 남겨 뒤로가기가 동작 */
 document.addEventListener('DOMContentLoaded', () => {
   const list = document.getElementById('guide-list');
@@ -543,52 +545,67 @@ document.addEventListener('DOMContentLoaded', () => {
   const reset = document.getElementById('guide-empty-reset');
   const clearBtn = document.getElementById('guide-search-clear');
   const goBtn = document.getElementById('guide-search-go');
+  const kwBar = document.getElementById('guide-kw');
+  const kwBtns = kwBar ? [...kwBar.querySelectorAll('button[data-kw]')] : [];
   const cards = [...list.querySelectorAll('.cardlink')];
   const PER = 8;
   let page = 1;
+  let kw = '';
 
-  const pageCount = () => Math.max(1, Math.ceil(cards.length / PER));
+  const pool = () => kw ? cards.filter(c => c.dataset.kw === kw) : cards;
+  const pageCount = () => Math.max(1, Math.ceil(pool().length / PER));
   const query = () => (input ? input.value.trim().toLowerCase() : '');
 
-  function readHash(){
+  function readState(){
+    const k = new URLSearchParams(location.search).get('kw') || '';
+    kw = kwBtns.some(b => b.dataset.kw === k) ? k : '';
     const m = location.hash.match(/page=(\d+)/);
     const p = m ? parseInt(m[1], 10) : 1;
-    return Math.min(Math.max(1, p), pageCount());
+    page = Math.min(Math.max(1, p), pageCount());
+  }
+  function syncKwButtons(){
+    kwBtns.forEach(b => {
+      const on = b.dataset.kw === kw;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   }
 
   function scrollTop(){
-    const anchor = (input && input.closest('.guide-search')) || list;
+    const anchor = kwBar || (input && input.closest('.guide-search')) || list;
     anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  /* 검색 모드: 페이저 숨기고 제목·설명에 검색어가 포함된 카드만 표시 */
+  /* 검색 모드: 페이저 숨기고, 선택한 키워드 안에서 검색어가 포함된 카드만 표시 */
   function showSearch(q){
     pager.hidden = true;
+    const inPool = new Set(pool());
     let matched = 0;
     cards.forEach(c => {
-      const hit = c.textContent.toLowerCase().includes(q);
+      const hit = inPool.has(c) && c.textContent.toLowerCase().includes(q);
       c.style.display = hit ? '' : 'none';
       if(hit) matched++;
     });
     empty.hidden = matched > 0;
   }
 
-  /* 페이지네이션 모드: 현재 페이지의 8개만 표시 */
+  /* 페이지네이션 모드: 선택한 키워드 카드 중 현재 페이지의 8개만 표시 */
   function showPage(){
     empty.hidden = true;
+    const items = pool();
     const pc = pageCount();
     if(page > pc) page = pc;
-    if(pc <= 1){                     // 8개 이하면 페이저 자체를 감춤
-      pager.hidden = true;
-      cards.forEach(c => c.style.display = '');
-      return;
-    }
-    pager.hidden = false;
     const start = (page - 1) * PER;
-    cards.forEach((c, i) => {
-      c.style.display = (i >= start && i < start + PER) ? '' : 'none';
-    });
+    const shown = new Set(items.slice(start, start + PER));
+    cards.forEach(c => { c.style.display = shown.has(c) ? '' : 'none'; });
+    if(pc <= 1){ pager.hidden = true; return; }
+    pager.hidden = false;
     buildPager(pc);
+  }
+  function render(){
+    syncKwButtons();
+    const q = query();
+    if(q) showSearch(q); else showPage();
   }
 
   function buildPager(pc){
@@ -607,33 +624,36 @@ document.addEventListener('DOMContentLoaded', () => {
     pager.appendChild(mk('다음 »', page + 1, false, page >= pc));
   }
 
+  function pushUrl(){
+    const qs = kw ? '?kw=' + encodeURIComponent(kw) : '';
+    history.pushState(null, '', location.pathname + qs + (page > 1 ? '#page=' + page : ''));
+  }
   function goTo(p){
-    p = Math.min(Math.max(1, p), pageCount());
-    const url = location.pathname + location.search + (p > 1 ? '#page=' + p : '');
-    history.pushState(null, '', url);
-    page = p;
+    page = Math.min(Math.max(1, p), pageCount());
+    pushUrl();
     showPage();
     scrollTop();
   }
+  kwBtns.forEach(b => b.addEventListener('click', () => {
+    kw = b.dataset.kw;
+    page = 1;
+    pushUrl();
+    render();
+  }));
 
   /* 입력값 유무에 따라 지우기(X) 버튼 표시/숨김 */
   function syncClear(){
     if(clearBtn) clearBtn.hidden = !(input && input.value.length);
   }
-  /* 검색어를 비우고 전체 목록으로 복귀 */
+  /* 검색어를 비우고 목록으로 복귀 (선택한 키워드는 유지) */
   function clearSearch(focus){
     if(input){ input.value = ''; if(focus) input.focus(); }
     syncClear();
-    showPage();
+    render();
   }
 
   if(input){
-    input.addEventListener('input', () => {
-      const q = query();
-      if(q) showSearch(q);
-      else showPage();               // 비우면 원래 페이지네이션 상태로 복귀
-      syncClear();
-    });
+    input.addEventListener('input', () => { render(); syncClear(); });
     /* 모바일 키보드의 '검색/완료'(Enter)로 키보드 내림 (form이 아니므로 직접 blur) */
     input.addEventListener('keydown', e => {
       if(e.key === 'Enter'){ e.preventDefault(); input.blur(); }
@@ -648,18 +668,21 @@ document.addEventListener('DOMContentLoaded', () => {
     goBtn.addEventListener('click', () => { if(input) input.blur(); });
   }
   if(reset){
-    reset.addEventListener('click', () => clearSearch(true));
+    /* 결과 없음 → 검색어와 키워드를 모두 풀고 전체 목록으로 */
+    reset.addEventListener('click', () => { kw = ''; page = 1; pushUrl(); clearSearch(true); });
   }
   window.addEventListener('popstate', () => {   // 뒤로/앞으로 가기
     if(input) input.value = '';
     syncClear();
-    page = readHash();
-    showPage();
+    readState();
+    render();
     scrollTop();
   });
 
-  page = readHash();
-  showPage();
+  readState();
+  render();
+  /* 가이드 본문의 키워드 링크로 들어온 경우 목록 위치로 이동 */
+  if(kw && kwBar) kwBar.scrollIntoView({ block: 'start' });
 });
 
 /* 결과 명세서(.slip)를 2배 해상도 PNG로 저장: saveSlipImage('#res-pay .slip', '월급노트-연차수당.png') */

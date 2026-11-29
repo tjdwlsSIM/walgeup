@@ -107,5 +107,33 @@ for (const f of files) {
   }
 }
 
+/* ── 6. 가이드 키워드: 목록 카드·본문 상단·모아 보기 버튼이 서로 맞는가 ──
+   새 가이드를 만들면 (1) 목록 카드 data-kw + <small class="kw"> (2) 본문 상단 .kwlink
+   (3) 그 키워드의 모아 보기 버튼이 있어야 한다. 하나라도 빠지면 키워드로 모아 볼 때 글이 사라진다. */
+{
+  const idx = read('guides/index.html');
+  const btnKw = new Set([...idx.matchAll(/<button type="button" class="chip[^"]*" data-kw="([^"]+)"/g)].map((m) => m[1]));
+  const cardKw = {};
+  for (const m of idx.matchAll(/<a class="cardlink" href="\/guides\/([^/"]+)\/"( data-kw="([^"]*)")?>/g)) cardKw[m[1]] = m[3];
+  for (const f of files) {
+    const m = /^guides\/([^/]+)\/index\.html$/.exec(f);
+    if (!m) continue;
+    const slug = m[1], kw = cardKw[slug];
+    if (kw === undefined) { bad(f + ' — 가이드 목록에 카드가 없음'); continue; }
+    if (!kw) { bad('guides/index.html — 카드에 키워드(data-kw) 없음: ' + slug); continue; }
+    if (!btnKw.has(kw)) bad('guides/index.html — 키워드 모아 보기 버튼 없음: ' + kw);
+    const link = /<a class="kwlink" href="\/guides\/\?kw=([^"]+)">([^<]+)<\/a>/.exec(read(f));
+    if (!link) bad(f + ' — 본문 상단 키워드 링크(.kwlink) 없음');
+    else if (decodeURIComponent(link[1]) !== kw || link[2] !== kw) bad(f + ' — 키워드가 목록(' + kw + ')과 다름: ' + link[2]);
+  }
+  const all = (/data-kw="" aria-pressed="true">전체 <small>(\d+)<\/small>/.exec(idx) || [])[1];
+  if (all && Number(all) !== Object.keys(cardKw).length) bad('guides/index.html — 전체 버튼 숫자(' + all + ')가 실제 글 수(' + Object.keys(cardKw).length + ')와 다름');
+  for (const k of btnKw) {
+    const n = Object.values(cardKw).filter((v) => v === k).length;
+    const shown = (new RegExp('data-kw="' + k + '" aria-pressed="false">[^<]*<small>(\\d+)</small>').exec(idx) || [])[1];
+    if (shown && Number(shown) !== n) bad('guides/index.html — 키워드 버튼 숫자(' + shown + ')가 실제 글 수(' + n + ')와 다름: ' + k);
+  }
+}
+
 console.log(fail ? '\n문제 ' + fail + '건 (' + files.length + '개 파일)' : '검사 통과 — 문제 0건 (' + files.length + '개 파일)');
 process.exit(fail ? 1 : 0);
