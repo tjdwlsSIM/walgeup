@@ -118,6 +118,34 @@
       "note": "9,000,000 ÷ 91 = 98,901 / ×60% = 59,341 < 하한 66,048 → 하한 적용 / ×210일"
     },
     {
+      "id": "unemployment-year-by-quit-date",
+      "name": "실업급여 상·하한 연도 = 이직일이 속한 해",
+      "page": "unemployment/index.html",
+      "source": [
+        "assets/common.js",
+        "unemployment/index.html"
+      ],
+      "year": 2026,
+      "input": {
+        "threeMonthWage": 9000000,
+        "quitDates": [
+          "2026-12-31",
+          "2027-01-01"
+        ]
+      },
+      "expect": {
+        "uiYear": [
+          2026,
+          2027
+        ],
+        "dailyBenefit": [
+          66048,
+          68480
+        ]
+      },
+      "note": "고용보험법 제45조 — 최저기초일액은 이직일 당시 최저임금 기준. 화면 연도가 2026이어도 2027-01-01 이직이면 2027년 하한 68,480원(10,700 × 80% × 8). 2026-12-31 이직은 2027년에 신청해도 66,048원"
+    },
+    {
       "id": "unemployment-coverage-boundary",
       "name": "실업급여 가입기간 구간 경계 (이직일 = 마지막 근무일)",
       "page": "unemployment/index.html",

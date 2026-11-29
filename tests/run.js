@@ -25,7 +25,7 @@ function loadCommon() {
   const ss = { getItem: () => year, setItem: (k, v) => { year = v; } };
   return new Function('document', 'sessionStorage', 'window', src +
     '; return {monthlyPaidHours,hourlyFromMonthly,juhyuPay,jobseekerDaily,benefitDays,' +
-    'insurancePremiums,ratesData,estimateNet,isUnconfirmed,YEAR_DATA,setYear,coveragePeriodIndex};')(doc, ss, {});
+    'insurancePremiums,ratesData,estimateNet,isUnconfirmed,YEAR_DATA,setYear,coveragePeriodIndex,uiYearOf};')(doc, ss, {});
 }
 
 /* 페이지 안에 있는 순수 함수 하나를 꺼내 온다 (연차 누적일수). */
@@ -56,6 +56,10 @@ const EVAL = {
   'unemployment': (i) => {
     const u = M.jobseekerDaily(i.threeMonthWage), days = M.benefitDays(i.ageGroup, i.periodIdx);
     return { dailyAvgWage: R(u.avg), dailyBenefit: u.daily, capped: u.capped, days, total: u.daily * days };
+  },
+  'unemployment-year-by-quit-date': (i) => {
+    const ys = i.quitDates.map(q => M.uiYearOf(D(q)));
+    return { uiYear: ys, dailyBenefit: ys.map(y => M.jobseekerDaily(i.threeMonthWage, y).daily) };
   },
   'unemployment-coverage-boundary': (i) => ({
     periodIdx: i.quitDates.map(q => M.coveragePeriodIndex(D(i.hireDate), D(q)))

@@ -288,8 +288,16 @@ const PERIOD_LABELS = ['1년 미만','1년 이상 ~ 3년 미만','3년 이상 ~ 
    이때 상한을 그대로 적용하면 법정 하한보다 낮은 금액이 나온다. 상한액이
    하한액보다 낮게 고시되는 일은 없으므로, 빌려온 상한이 하한 아래로 내려가면
    그 상한은 쓰지 않는다. 하한을 바닥으로 삼는 것이 항상 안전한 쪽이다. */
-function jobseekerDaily(threeMonthWage){
-  const Y = yearData();                             // 선택 연도의 상·하한액
+/* 실업급여 상·하한액의 적용 연도 = 이직일(마지막 근무일)이 속한 해.
+   고용보험법 제45조: 최저기초일액은 "이직일 당시 적용되던" 최저임금 기준이다 — 신청일이나
+   화면의 연도 버튼이 아니다. 2026-12-31 이직자는 2027년에 신청해도 2026년 하한액을 받는다.
+   YEAR_DATA 에 없는 해(2025년 이전)는 2026년으로 계산하고 호출 쪽에서 안내한다. */
+function uiYearOf(quit){
+  return quit.getFullYear() >= 2027 ? 2027 : 2026;
+}
+
+function jobseekerDaily(threeMonthWage, year){
+  const Y = YEAR_DATA[year] || yearData();          // 지정 연도(이직일 기준) 또는 선택 연도의 상·하한액
   const avg = threeMonthWage / 91;                  // 3개월 ≈ 91일
   let daily = avg * 0.6, capped = '';
   const inverted = Y.uiMin > Y.uiMax;               // 상한 미발표로 인한 역전
