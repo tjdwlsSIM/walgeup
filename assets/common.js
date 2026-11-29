@@ -683,3 +683,66 @@ function saveSlipImage(slipSelector, filename){
       .catch(err => { mark.remove(); throw err; });
   }).catch(() => alert('이미지 저장에 실패했습니다. 화면 캡처를 이용해 주세요.'));
 }
+
+/* ── 가로 슬라이드(홈 '자주 찾는 가이드') ─────────────────────────
+   - 5초마다 한 장씩 자동으로 넘기고, 끝에 닿으면 처음으로 돌아간다.
+   - 마우스를 올리거나, 손가락으로 넘기거나, 버튼을 누르면 그동안 멈춘다
+     (직접 보는 중에 카드가 움직이면 읽기 어렵다). 탭이 숨겨져도 멈춘다.
+   - 움직임 줄이기 설정(prefers-reduced-motion)이면 자동 넘김을 하지 않는다. */
+function initCarousel(root){
+  const track = root.querySelector('.gc-track');
+  const slides = [...track.children];
+  const dots = root.querySelector('.gc-dots');
+  if(!slides.length) return;
+  const step = () => slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+  const maxLeft = () => track.scrollWidth - track.clientWidth;
+  const pages = () => Math.max(1, Math.round(maxLeft() / step()) + 1);
+  const current = () => Math.round(track.scrollLeft / step());
+
+  function drawDots(){
+    if(!dots) return;
+    const n = pages();
+    if(dots.children.length !== n){
+      dots.textContent = '';
+      for(let i = 0; i < n; i++) dots.appendChild(document.createElement('i'));
+    }
+    const c = Math.min(current(), n - 1);
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === c));
+  }
+  function go(dir){
+    const atEnd = track.scrollLeft >= maxLeft() - 4;
+    const atStart = track.scrollLeft <= 4;
+    if(dir > 0 && atEnd) track.scrollTo({ left: 0 });
+    else if(dir < 0 && atStart) track.scrollTo({ left: maxLeft() });
+    else track.scrollBy({ left: dir * step() });
+  }
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null, holdUntil = 0, hovering = false;
+  function tick(){
+    if(hovering || document.hidden || Date.now() < holdUntil) return;
+    go(1);
+  }
+  function hold(ms){ holdUntil = Date.now() + (ms || 8000); }
+  if(!reduce) timer = setInterval(tick, 5000);
+
+  root.querySelector('.gc-prev').addEventListener('click', () => { hold(); go(-1); });
+  root.querySelector('.gc-next').addEventListener('click', () => { hold(); go(1); });
+  root.addEventListener('mouseenter', () => { hovering = true; });
+  root.addEventListener('mouseleave', () => { hovering = false; });
+  root.addEventListener('focusin', () => { hovering = true; });
+  root.addEventListener('focusout', () => { hovering = false; });
+  track.addEventListener('pointerdown', () => hold(10000));
+  track.addEventListener('wheel', () => hold(10000), { passive: true });
+  track.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight'){ e.preventDefault(); hold(); go(1); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); hold(); go(-1); }
+  });
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawDots); }, { passive: true });
+  window.addEventListener('resize', drawDots);
+  drawDots();
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.gcarousel').forEach(initCarousel);
+});

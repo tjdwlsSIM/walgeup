@@ -251,5 +251,34 @@ main :not(.calclist) > a:not([class]):hover{text-decoration-color:var(--navy)}
   .calclist a:nth-last-child(-n+2):nth-child(odd){border-bottom:1px solid var(--line)}
   .calclist a:last-child{border-bottom:none}
 }
-.more{margin-top:12px;font-size:14px}
 .calclist a:last-child:nth-child(odd){grid-column:1/-1;border-right:none}
+
+/* ── 홈: 자주 찾는 가이드 슬라이드 ──
+   가로 스크롤 + scroll-snap 이라 JS 없이도 손가락·트랙패드로 넘길 수 있고,
+   자동 넘김·버튼·점 표시는 common.js 의 initCarousel 이 얹는다. */
+.gcarousel{margin-top:34px}
+.gc-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.gc-head .listhead{margin:0}
+.gc-ctrl{display:flex;gap:6px}
+.gc-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--doc);color:var(--ink);cursor:pointer}
+.gc-btn:hover{border-color:var(--navy);color:var(--navy)}
+.gc-btn:focus-visible{outline:3px solid rgba(44,74,115,.35);outline-offset:2px}
+.gc-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gc-track::-webkit-scrollbar{display:none}
+.gc-track:focus-visible{outline:3px solid rgba(44,74,115,.35);outline-offset:3px;border-radius:var(--radius)}
+.gslide{scroll-snap-align:start;display:flex;flex-direction:column;background:var(--doc);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 20px;text-decoration:none;color:var(--ink);min-height:150px}
+.gslide:hover{border-color:var(--navy)}
+.gslide small{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.gslide b{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.4;margin-bottom:6px}
+.gslide span{font-size:13.5px;color:var(--sub);line-height:1.5}
+.gc-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.gc-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
+.gc-dots i.on{width:18px;border-radius:3px;background:var(--navy)}
+.btn-more{display:block;width:max-content;margin:18px auto 0;padding:12px 28px;border:1px solid var(--navy);border-radius:4px;background:var(--doc);color:var(--navy);font-size:15px;font-weight:700;text-decoration:none}
+.btn-more:hover{background:var(--navy);color:#fff}
+.btn-more:focus-visible{outline:3px solid rgba(44,74,115,.35);outline-offset:2px}
+@media(max-width:860px){.gc-track{grid-auto-columns:calc((100% - 14px)/2)}}
+@media(max-width:560px){
+  .gc-track{grid-auto-columns:84%}
+  .btn-more{width:100%;text-align:center}
+}
