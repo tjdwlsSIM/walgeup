@@ -320,12 +320,18 @@ function ageGroupOf(age){ return age >= 50 ? 'o50' : 'u50'; }
 
 /* 입사일·퇴사일 → 고용보험 가입기간 구간 인덱스
    구간: [0]1년 미만 [1]1~3년 [2]3~5년 [3]5~10년 [4]10년 이상 (소정급여일수표와 동일) */
+/* 고용보험 가입기간 구간 (0: 1년 미만 · 1: 1~3년 · 2: 3~5년 · 3: 5~10년 · 4: 10년 이상)
+   quit 은 이직일(마지막 근무일)이다. 가입기간은 입사일부터 이직일까지 양끝을 포함해 센다.
+   ★ 예전에는 (quit − hire) ÷ 365.25일 로 판정했는데, 끝날을 빼고 평균 연 길이로 나누다 보니
+     2026-01-05 입사 · 2027-01-05 이직(1년 + 1일)이 "1년 미만"으로 나왔다 — 소정급여일수가
+     150일이 아니라 120일로 30일 적게 계산되던 버그. 기념일 달력 비교로 바꿨다. */
 function coveragePeriodIndex(hire, quit){
-  const years = (quit - hire) / (365.25 * 24 * 3600 * 1000);
-  if(years < 1) return 0;
-  if(years < 3) return 1;
-  if(years < 5) return 2;
-  if(years < 10) return 3;
+  const end = new Date(quit.getFullYear(), quit.getMonth(), quit.getDate() + 1);   // 이직일 다음 날
+  const full = n => end >= new Date(hire.getFullYear() + n, hire.getMonth(), hire.getDate());
+  if(!full(1))  return 0;
+  if(!full(3))  return 1;
+  if(!full(5))  return 2;
+  if(!full(10)) return 3;
   return 4;
 }
 
