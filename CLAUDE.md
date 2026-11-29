@@ -97,8 +97,8 @@ node tests/check-content.js  # FAQ 구조화 데이터·canonical·링크·sitem
 - `node tests/check-content.js` 가 이 어긋남을 잡는다.
 
 **가이드 키워드 (모아 보기)**
-- 가이드마다 키워드 하나를 정한다: 퇴사 준비 · 실업급여 · 퇴직금 · 연차 · 알바 · 최저임금 ·
-  4대보험·세금 · 임금 기준 · 임금체불 · 연도별 변경. 새 주제가 필요할 때만 늘린다
+- 가이드마다 키워드 하나를 정한다: 퇴사 · 실업급여 · 연차 · 알바·최저임금 · 월급 · 연도별 변경.
+  글이 1편뿐인 키워드는 만들지 않는다(버튼만 늘고 모아 보는 의미가 없다). 홈 슬라이드 카드 위 표시도 같은 이름을 쓴다
 - 새 가이드를 만들면 세 군데를 함께 고친다: `guides/index.html` 카드(`data-kw` + `<small class="kw">`),
   가이드 본문 h1 위 `<a class="kwlink" href="/guides/?kw=…">`, 목록 상단 키워드 버튼의 글 수
 - `node tests/check-content.js` 가 셋이 어긋나면 잡는다
