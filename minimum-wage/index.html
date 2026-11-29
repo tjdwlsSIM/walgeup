@@ -5,7 +5,7 @@
 <!-- 연도 갱신 필요 지점: meta description·FAQ JSON-LD·환산표·정보 섹션·FAQ 본문·면책 문구에 2026년 최저임금(10,320원 등) 서술이 하드코딩됨 — 새 기준 고시 시 함께 갱신 -->
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>최저임금 위반 체크기 | 내 시급 최저임금 미달 확인 — 월급노트</title>
+<title>최저임금 위반 체크기 | 내 시급 최저임금 미달 확인 | 월급노트</title>
 <meta name="description" content="내 시급이 2026년 최저임금 10,320원(주휴 포함 12,384원)에 미달하는지 바로 확인하세요. 일급·주급·월급 환산표와 위반 시 대응 방법까지 안내합니다.">
 <meta name="keywords" content="최저임금 계산기, 2026 최저시급, 최저임금 위반, 시급 10320원, 최저임금 월급">
 <meta property="og:title" content="최저임금 위반 체크기">
@@ -57,7 +57,6 @@
 <header>
   <div class="wrap hd">
     <a class="brand" href="/">월급노트<small>일하는 사람의 계산기</small></a>
-    <div class="yrsel"><button type="button" class="yr" aria-haspopup="menu" aria-expanded="false" onclick="toggleYearMenu(event)">2026년 기준 ▾</button><div class="yrmenu" hidden><button type="button" class="on">2026년 (현재)</button><button type="button" disabled>2027년 — 준비 중</button></div></div>
   </div>
 </header>
 
@@ -79,11 +78,10 @@
       <div class="yrsel yrsel-title"><button type="button" class="yr yr-lg" aria-haspopup="menu" aria-expanded="false" onclick="toggleYearMenu(event)"><span class="yr-label">2026년 기준</span><svg class="yr-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="yrmenu" hidden></div></div>
     </div>
     <p>내 시급이 법으로 정해진 최저임금보다 낮은 건 아닐까요? 시급은 물론 <b>월급·주급으로도 시급을 역산</b>해 최저임금 위반 여부를 판정하고, 일급·주급·월급 환산액도 함께 보여드립니다.</p>
-    <p class="basis" id="min-basis">2026년 기준 — 최저시급 <b>10,320원</b> · 주휴수당 포함 환산시급 <b>12,384원</b></p>
+    <p class="basis" id="min-basis">2026년 기준: 최저시급 <b>10,320원</b> · 주휴수당 포함 환산시급 <b>12,384원</b></p>
   </div>
 
   <div class="card">
-    <div class="card-h"><h2>최저임금 체크</h2><span>일급·주급·월급 환산 포함</span></div>
     <div class="card-b">
       <div class="tabs" role="tablist" aria-label="입력 방식 선택">
         <button role="tab" id="tab-h" aria-selected="true" onclick="setMinMode('h')">시급</button>
@@ -166,7 +164,7 @@
           <button class="btn ghost" onclick="copyLink()">결과 링크 복사</button>
           <button class="btn ghost" onclick="saveSlipImage('#res-min .slip','월급노트-최저임금.png')">이미지로 저장</button>
         </div>
-        <a class="btn ghost" id="min-guide-btn" href="/guides/wage-theft/" style="display:none;text-decoration:none;text-align:center">떼인 임금 받는 법 보기 →</a>
+        <a class="btn ghost" id="min-guide-btn" href="/guides/wage-theft/" style="display:none;text-decoration:none;text-align:center">떼인 임금 받는 법 보기</a>
         <div class="note" id="min-note"></div>
       </div>
     </div>
@@ -255,17 +253,14 @@
         <a class="cardlink" href="/guides/minimum-wage-2027-monthly/">
           <h3>2027년 최저시급 10,700원, 내 월급은 얼마나 오를까?</h3>
           <p>주 40시간·20시간·15시간 근무별 2026→2027 월급 인상액을 계산식으로 직접 산출했습니다. 주휴 포함 환산시급 12,840원의 의미까지.</p>
-          <span class="go">읽어보기 →</span>
         </a>
         <a class="cardlink" href="/guides/minimum-wage-2027/">
           <h3>2027년 최저임금 확정: 시급 10,700원, 월급으로 얼마?</h3>
           <p>2027 최저시급 10,700원 확정. 2026년 대비 380원(3.7%) 인상, 월 환산 2,236,300원. 실업급여 하한액 변동까지 정리했습니다.</p>
-          <span class="go">읽어보기 →</span>
         </a>
         <a class="cardlink" href="/guides/minimum-wage-monthly/">
           <h3>2026 최저시급으로 주 40시간 일하면 월급은?</h3>
           <p>10,320 × 209 = 2,156,880원. 209시간이 나오는 이유와 주휴수당 개념을 함께 풀었습니다.</p>
-          <span class="go">읽어보기 →</span>
         </a>
       </div>
       <p class="note">노동법·급여 가이드 전체는 <a href="/guides/">가이드 목록</a>에서 볼 수 있습니다.</p>
@@ -288,7 +283,7 @@
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/about/">사이트 소개</a>
     </nav>
-    본 체크기는 2026년 고시 최저임금(시급 10,320원)을 기준으로 한 참고용 도구입니다. 최저임금 산입 범위 등 개별 사정에 따라 판단이 달라질 수 있으며, 법적 판단이 필요한 경우 고용노동부(☎1350) 또는 공인노무사와 상담하시기 바랍니다.<br>
+    본 체크기는 연도별 최저임금 고시를 기준으로 한 참고용 도구입니다. 최저임금 산입 범위 등 개별 사정에 따라 판단이 달라질 수 있으며, 법적 판단이 필요한 경우 고용노동부(☎1350) 또는 공인노무사와 상담하시기 바랍니다.<br>
     © 2026 월급노트 · 문의: simsj0930@gmail.com
   </div>
 </footer>
@@ -435,7 +430,7 @@ function calcMin(){
 window.onYearChange = function(y){
   const Y = YEAR_DATA[y];
   const basis = document.getElementById('min-basis');
-  if(basis) basis.innerHTML = y+'년 기준 — 최저시급 <b>'+fmt(Y.minWage)+'원</b> · 주휴수당 포함 환산시급 <b>'+fmt(Y.minWageWithHoliday)+'원</b>';
+  if(basis) basis.innerHTML = y+'년 기준: 최저시급 <b>'+fmt(Y.minWage)+'원</b> · 주휴수당 포함 환산시급 <b>'+fmt(Y.minWageWithHoliday)+'원</b>';
   if(document.getElementById('res-min').classList.contains('show')) calcMin();
 };
 

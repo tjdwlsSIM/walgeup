@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>월급노트 — 연차수당·퇴직금·실업급여·연봉 실수령액 계산기</title>
+<title>월급노트: 연차수당·퇴직금·실업급여·연봉 실수령액 계산기</title>
 <meta name="description" content="연차수당·퇴직금·실업급여·연봉 실수령액을 최신 기준으로 무료 계산. 회원가입 없이 바로 쓰는 급여 계산기.">
 <link rel="canonical" href="https://walgeupnote.com/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -35,7 +35,7 @@
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9046947251634562" crossorigin="anonymous"></script>
 <meta name="naver-site-verification" content="0f1775ca1be7a63ec7ac66d6fa2ae0be85556111" />
-<meta property="og:title" content="월급노트 — 일하는 사람의 계산기">
+<meta property="og:title" content="월급노트: 일하는 사람의 계산기">
 <meta property="og:description" content="연차수당·퇴직금·실업급여·연봉 실수령액을 최신 기준으로 무료 계산하세요.">
 <meta property="og:url" content="https://walgeupnote.com/">
 <meta property="og:type" content="website">
@@ -48,75 +48,37 @@
 <header>
   <div class="wrap hd">
     <a class="brand" href="/">월급노트<small>일하는 사람의 계산기</small></a>
-    <div class="yrsel"><button type="button" class="yr" aria-haspopup="menu" aria-expanded="false" onclick="toggleYearMenu(event)">2026년 기준 ▾</button><div class="yrmenu" hidden><button type="button" class="on">2026년 (현재)</button><button type="button" disabled>2027년 — 준비 중</button></div></div>
   </div>
 </header>
 
-<a href="/guides/minimum-wage-2027/" style="display:block;background:#2C4A73;color:#fff;text-decoration:none;text-align:center;font-size:13.5px;font-weight:600;padding:9px 16px;letter-spacing:-.01em">📢 2027년 최저임금 확정 — 시급 10,700원, 월급으로 얼마? 자세히 보기 →</a>
+<a class="topnote" href="/guides/2027-changes/">2027년에 바뀌는 최저임금·4대보험·연차 사용 방식 정리 보기</a>
 
 <main class="wrap">
 
   <div class="hero">
     <h1>일하는 사람의 계산기</h1>
-    <p>연차수당, 퇴직금, 실업급여, 주휴수당부터 연봉 실수령액, 4대보험, 최저임금까지 — 매년 바뀌는 노동 관련 금액을 최신 기준으로 바로 계산하세요. <span style="white-space:nowrap">회원가입 없이 무료입니다.</span></p>
+    <p>연차수당, 퇴직금, 실업급여, 주휴수당부터 연봉 실수령액, 4대보험, 최저임금까지. 해마다 바뀌는 노동 관련 금액을 그해 기준으로 계산합니다. <span style="white-space:nowrap">회원가입 없이 무료입니다.</span></p>
   </div>
 
-  <div class="cards">
-    <a class="cardlink c-green" href="/annual-leave/">
-      <h3>연차수당 계산기</h3>
-      <p>못 쓴 연차, 수당으로 얼마 받을까? 퇴직 정산 모드와 세후 실수령액까지.</p>
-      <span class="go">계산하기 →</span>
-    </a>
-    <a class="cardlink c-green" href="/weekly-holiday/">
-      <h3>주휴수당 계산기</h3>
-      <p>알바·단시간 근로자 필수. 주 15시간 이상이면 하루치 급여가 더 생깁니다.</p>
-      <span class="go">계산하기 →</span>
-    </a>
-    <a class="cardlink c-navy" href="/salary/">
-      <h3>연봉 실수령액 계산기</h3>
-      <p>연봉에서 4대보험·소득세를 뺀 세후 월 실수령액을 최신 요율로 계산.</p>
-      <span class="go">계산하기 →</span>
-    </a>
-    <a class="cardlink c-navy" href="/severance/">
-      <h3>퇴직금 계산기</h3>
-      <p>입사일·퇴사일과 최근 3개월 급여로 평균임금 기준 퇴직금을 계산합니다.</p>
-      <span class="go">계산하기 →</span>
-    </a>
-    <a class="cardlink c-navy" href="/insurance/">
-      <h3>4대보험 계산기</h3>
-      <p>국민연금·건강보험·고용보험 — 근로자와 사업주 부담금을 항목별로 확인.</p>
-      <span class="go">계산하기 →</span>
-    </a>
-    <a class="cardlink c-amber" href="/unemployment/">
-      <h3>실업급여 계산기</h3>
-      <p>인상된 상·하한액 반영. 나이와 가입기간으로 총 수급액 확인.</p>
-      <span class="go">계산하기 →</span>
-    </a>
-    <a class="cardlink c-red" href="/minimum-wage/">
-      <h3>최저임금 위반 체크기</h3>
-      <p>내 시급이 최저임금 10,320원 기준에 맞는지, 주휴 포함 계약까지 판정.</p>
-      <span class="go">계산하기 →</span>
-    </a>
-  </div>
+  <h2 class="listhead">계산기</h2>
+  <nav class="calclist" aria-label="계산기 목록">
+    <a href="/annual-leave/"><b>연차수당</b><span>못 쓴 연차를 수당으로 바꾸면 얼마인지, 퇴직 정산과 세후 금액까지</span></a>
+    <a href="/weekly-holiday/"><b>주휴수당</b><span>주 15시간 이상 일하는 알바·단시간 근로자의 하루치 유급휴일 수당</span></a>
+    <a href="/salary/"><b>연봉 실수령액</b><span>연봉에서 4대보험과 소득세를 뺀 매달 통장에 들어오는 금액</span></a>
+    <a href="/severance/"><b>퇴직금</b><span>입사일·퇴사일과 최근 3개월 급여로 계산하는 평균임금 기준 퇴직금</span></a>
+    <a href="/insurance/"><b>4대보험</b><span>국민연금·건강보험·장기요양·고용보험의 근로자와 사업주 부담액</span></a>
+    <a href="/unemployment/"><b>실업급여</b><span>퇴사일과 나이, 가입기간으로 계산하는 하루 지급액과 총 수급액</span></a>
+    <a href="/minimum-wage/"><b>최저임금 위반 체크</b><span>내 시급이 그해 최저임금에 맞는지, 주휴 포함 계약인지 확인</span></a>
+  </nav>
 
-  <!-- 가이드 섹션 -->
-  <div class="cards" style="margin-top:14px">
-    <a class="cardlink" href="/guides/" style="grid-column:1/-1">
-      <h3>노동법·급여 가이드</h3>
-      <p>2026년 달라지는 노동법 총정리, 퇴사 전 돈 체크리스트, 알바생이 몰라서 못 받는 돈, 통상임금과 평균임금의 차이, 실업급여 신청 절차까지 — 계산기와 함께 보면 좋은 가이드 글을 모았습니다.</p>
-      <span class="go">가이드 보러 가기 →</span>
-    </a>
-  </div>
-
-
-  <!-- 연도 중립 섹션 - 수정 불필요 -->
-  <div class="info">
-    <section>
-      <h2>매년 바뀌는 기준, 최신 정보로 확인하세요</h2>
-      <p>최저임금, 실업급여, 4대보험 등 노동 관련 금액은 매년 새로 고시됩니다. 각 계산기는 상단에서 연도를 전환해 원하는 연도 기준으로 바로 계산할 수 있으며, 해마다 달라지는 내용은 가이드에서 정리해 드립니다.</p>
-      <p><a href="/guides/">노동법·급여 가이드 보기 →</a></p>
-    </section>
-  </div>
+  <h2 class="listhead">자주 찾는 가이드</h2>
+  <nav class="calclist" aria-label="가이드">
+    <a href="/guides/resignation-checklist/"><b>퇴사 전 챙겨야 할 돈</b><span>연차수당, 퇴직금, 실업급여를 받는 순서와 확인할 서류</span></a>
+    <a href="/guides/unemployment-guide/"><b>실업급여 신청 절차</b><span>구직등록부터 수급자격 신청, 실업인정까지 순서대로</span></a>
+    <a href="/guides/severance-complete/"><b>퇴직금 계산 방법</b><span>평균임금 공식과 상여금·연차수당이 들어가는 방식</span></a>
+    <a href="/guides/tongsang-imgeum/"><b>통상임금과 평균임금</b><span>어떤 수당이 어느 임금을 기준으로 계산되는지</span></a>
+  </nav>
+  <p class="more"><a href="/guides/">가이드 전체 보기</a></p>
 </main>
 
 <footer>
@@ -133,7 +95,7 @@
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/about/">사이트 소개</a>
     </nav>
-    본 사이트의 계산기는 관련 법령과 2026년 고시 기준을 반영한 참고용 도구입니다. 개별 사정에 따라 실제 금액과 차이가 있을 수 있으며, 법적 판단이 필요한 경우 고용노동부(☎1350) 또는 공인노무사와 상담하시기 바랍니다.<br>
+    본 사이트의 계산기는 관련 법령과 고시 기준을 반영한 참고용 도구입니다. 개별 사정에 따라 실제 금액과 차이가 있을 수 있으며, 법적 판단이 필요한 경우 고용노동부(☎1350) 또는 공인노무사와 상담하시기 바랍니다.<br>
     © 2026 월급노트 · 문의: simsj0930@gmail.com
   </div>
 </footer>

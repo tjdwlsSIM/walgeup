@@ -445,8 +445,8 @@ function updateYearUI(){
       const hdr = document.querySelector('header');
       if(hdr && hdr.parentNode) hdr.parentNode.insertBefore(bar, hdr.nextSibling);
     }
-    bar.textContent = '2027년 기준 적용 중 — 2027년 1월 1일 시행 예정입니다. '
-      + '최저임금·실업급여 하한액·국민연금 요율(10.0%)·건강보험 요율(7.19% 동결)·장기요양 요율(0.9994%)은 확정치이며, '
+    bar.textContent = '2027년 기준으로 계산 중입니다(2027년 1월 1일 시행). '
+      + '최저임금·실업급여 하한액·국민연금 요율(10.0%)·건강보험 요율(7.19% 동결)·장기요양 요율(0.9994%)은 확정치이고, '
       + '고용보험 요율과 소득세율·실업급여 상한액은 '
       + '2027년 미발표로 2026년 값이 적용됩니다.';
     bar.hidden = false;

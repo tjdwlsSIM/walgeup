@@ -65,7 +65,7 @@ button.yr:hover{background:var(--ok-bg)}
 .hero .basis{margin-top:14px;font-size:13px;color:var(--sub);line-height:1.8}
 /* 작성 시점 표시. 발표·고시 전에 쓴 글은 시간이 지나면 본문이 낡는다 —
    글을 지우는 대신 언제 쓴 것인지를 먼저 보이게 해서 독자가 시점을 알게 한다. */
-.hero .dateline{margin-top:12px;font-size:13px;color:var(--sub);line-height:1.7;padding:10px 13px;border-left:3px solid var(--line);background:#FAFBFD}
+.hero .dateline{margin-top:12px;font-size:13px;color:var(--sub);line-height:1.7;padding:10px 13px;border:1px solid var(--line);border-radius:4px;background:#FAFBFD}
 .hero .dateline b{color:var(--ink);font-weight:600}
 .hero .basis b{color:var(--ink);font-weight:600}
 
@@ -84,19 +84,9 @@ button.yr:hover{background:var(--ok-bg)}
 .cardlink:hover{border-color:var(--navy)}
 .cardlink h3{font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:6px}
 .cardlink p{font-size:13.5px;color:var(--sub);line-height:1.55}
-.cardlink .go{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--navy)}
 
 /* 계산기 카드 색 띠 — 종류별 구분 (색 띠 쪽 위 모서리는 radius 0) */
-.cardlink.c-green,.cardlink.c-navy,.cardlink.c-amber,.cardlink.c-red{border-top-left-radius:0;border-top-right-radius:0}
-.cardlink.c-green { border-top: 3px solid #1D9E75; }   /* 받을 돈 */
-.cardlink.c-navy  { border-top: 3px solid #2C4A73; }   /* 내 급여 */
-.cardlink.c-amber { border-top: 3px solid #BA7517; }   /* 지원금 */
-.cardlink.c-red   { border-top: 3px solid #BE3B2F; }   /* 경고/판정 */
 /* hover 시 전체 테두리는 남색 강조를 유지하되 상단 색 띠는 각자의 색 유지 */
-.cardlink.c-green:hover{border-top-color:#1D9E75}
-.cardlink.c-navy:hover{border-top-color:#2C4A73}
-.cardlink.c-amber:hover{border-top-color:#BA7517}
-.cardlink.c-red:hover{border-top-color:#BE3B2F}
 
 /* 탭 */
 .tabs{display:flex;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;width:fit-content;margin-bottom:20px}
@@ -178,8 +168,9 @@ button.yr:hover{background:var(--ok-bg)}
 
 /* 정보 섹션 */
 .info{padding:44px 0 10px}
-.info h2{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px;padding-left:12px;border-left:3px solid var(--navy)}
+.info h2{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
 .info section{margin-bottom:36px}
+.info section + section{padding-top:32px;border-top:1px solid var(--line)}
 .info p{color:#38404E;margin-bottom:10px}
 .info table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;background:var(--doc)}
 .info th,.info td{border:1px solid var(--line);padding:10px 12px;text-align:left}
@@ -187,7 +178,7 @@ button.yr:hover{background:var(--ok-bg)}
 /* 열이 많은 표(4열 비교 등)를 좁은 화면에서 가로 스크롤 처리 */
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
 .table-scroll table{margin:0;min-width:560px}
-.formula{font-family:var(--sans);background:var(--doc);border:1px solid var(--line);border-left:3px solid var(--navy);padding:14px 16px;margin:12px 0;font-size:14.5px}
+.formula{font-family:var(--sans);background:var(--doc);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:12px 0;font-size:14.5px}
 details{background:var(--doc);border:1px solid var(--line);border-radius:4px;margin-bottom:10px}
 details summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details summary::after{content:"＋";color:var(--sub);font-weight:400}
@@ -238,3 +229,27 @@ footer .wrap{padding:26px 18px;font-size:12.5px;color:var(--sub);line-height:1.8
 footer nav{margin-bottom:10px}
 footer nav a{color:var(--sub);text-decoration:none;margin-right:14px;font-weight:500}
 footer nav a:hover{color:var(--navy)}
+
+/* ── 본문 링크: 브라우저 기본 파랑 대신 사이트 남색 ── */
+main :not(.calclist) > a:not([class]){color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(44,74,115,.45)}
+main :not(.calclist) > a:not([class]):hover{text-decoration-color:var(--navy)}
+
+/* ── 홈: 상단 안내 한 줄 · 계산기/가이드 목록 ── */
+.topnote{display:block;background:var(--navy);color:#fff;text-decoration:none;text-align:center;font-size:13.5px;font-weight:600;padding:9px 16px;letter-spacing:-.01em}
+.topnote:hover{background:var(--navy-d)}
+.listhead{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--sub);margin:34px 0 10px}
+.calclist{display:grid;grid-template-columns:1fr 1fr;background:var(--doc);border:1px solid var(--line);border-radius:var(--radius)}
+.calclist a{display:block;padding:15px 18px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.calclist a:nth-child(odd){border-right:1px solid var(--line)}
+.calclist a:nth-last-child(-n+2):nth-child(odd),.calclist a:last-child{border-bottom:none}
+.calclist a:hover b{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.calclist b{display:block;font-family:var(--serif);font-size:16.5px;font-weight:700;margin-bottom:3px}
+.calclist span{display:block;font-size:13.5px;color:var(--sub);line-height:1.5}
+@media(max-width:560px){
+  .calclist{grid-template-columns:1fr}
+  .calclist a:nth-child(odd){border-right:none}
+  .calclist a:nth-last-child(-n+2):nth-child(odd){border-bottom:1px solid var(--line)}
+  .calclist a:last-child{border-bottom:none}
+}
+.more{margin-top:12px;font-size:14px}
+.calclist a:last-child:nth-child(odd){grid-column:1/-1;border-right:none}
