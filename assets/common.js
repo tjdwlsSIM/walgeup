@@ -104,8 +104,8 @@ function checkDate(el, opts){
   if(!d) return { error: name + '를 다시 확인해 주세요. (연도 4자리, 예: 2026-07-15)' };
   const mn = opts.min && parseDateInput(opts.min);
   const mx = opts.max && parseDateInput(opts.max);
-  if(mn && d < mn) return { error: name + '이(가) 너무 이른 날짜입니다. (' + opts.min + ' 이후로 입력해 주세요)' };
-  if(mx && d > mx) return { error: name + '이(가) 너무 늦은 날짜입니다. (' + opts.max + ' 이전으로 입력해 주세요)' };
+  if(mn && d < mn) return { error: josa(name, '이', '가') + ' 너무 이른 날짜입니다. (' + opts.min + ' 이후로 입력해 주세요)' };
+  if(mx && d > mx) return { error: josa(name, '이', '가') + ' 너무 늦은 날짜입니다. (' + opts.max + ' 이전으로 입력해 주세요)' };
   return { date: d };
 }
 
@@ -791,3 +791,52 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+/* ── 입력 범위 검사 (모든 계산기 공통) ────────────────────────────────
+   계산 버튼(onclick="calc…")을 누르면, 계산 함수보다 먼저(capture 단계) 같은 카드 안의
+   보이는 입력칸을 검사한다. 범위를 벗어나면 계산을 막고 안내만 띄운다.
+   - number 칸: HTML 의 min/max 속성 (예: 1일 소정근로시간 1~8, 주 근무시간 1~52)
+   - 금액 칸: 시급은 100만 원, 그 밖의 금액은 100억 원까지
+   ★ 상한이 없을 때 시급 9,999억 원 같은 값이 그대로 계산돼 "7,991,999,999,992,008원" 같은
+     결과가 나왔다. 계산이 틀린 건 아니지만 입력 실수를 그대로 결과로 보여 주는 셈이었다. */
+function inputLabel(el){
+  const lab = el.id && document.querySelector('label[for="' + el.id + '"]');
+  if(!lab) return '입력값';
+  const c = lab.cloneNode(true);
+  c.querySelectorAll('.hint').forEach(h => h.remove());
+  return c.textContent.trim().replace(/\s+/g, ' ');
+}
+/* 받침에 맞는 조사: josa('시급','이','가') → '시급이', josa('연봉','은','는') → '연봉은' */
+function josa(word, withFinal, withoutFinal){
+  const hangul = [...word].reverse().find(ch => ch >= '가' && ch <= '힣');
+  const hasFinal = hangul ? (hangul.charCodeAt(0) - 0xAC00) % 28 !== 0 : false;
+  return word + (hasFinal ? withFinal : withoutFinal);
+}
+function rangeError(scope){
+  const visible = el => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+  for(const el of scope.querySelectorAll('input')){
+    if(!visible(el) || el.value === '') continue;
+    const name = inputLabel(el);
+    if(el.type === 'number'){
+      const v = Number(el.value);
+      if(Number.isNaN(v)) return name + '에 숫자를 입력해 주세요.';
+      const min = el.min !== '' ? Number(el.min) : null, max = el.max !== '' ? Number(el.max) : null;
+      if((min !== null && v < min) || (max !== null && v > max)){
+        const topic = josa(name, '은', '는');
+        if(min !== null && max !== null) return topic + ' ' + min + '~' + max + ' 사이로 입력해 주세요.';
+        return min !== null ? topic + ' ' + min + ' 이상으로 입력해 주세요.' : topic + ' ' + max + ' 이하로 입력해 주세요.';
+      }
+    } else if(el.classList.contains('money')){
+      const v = Number(el.value.replace(/[^0-9]/g, '')) || 0;
+      const cap = /시급/.test(name) ? 1000000 : 10000000000;
+      if(v > cap) return josa(name, '이', '가') + ' 너무 큽니다. ' + fmt(cap) + '원 이하로 입력해 주세요.';
+    }
+  }
+  return '';
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest && e.target.closest('button[onclick^="calc"]');
+  if(!btn) return;
+  const msg = rangeError(btn.closest('.card') || document);
+  if(msg){ e.stopImmediatePropagation(); e.preventDefault(); alert(msg); }
+}, true);
