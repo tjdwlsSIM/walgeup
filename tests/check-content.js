@@ -121,5 +121,22 @@ for (const f of files) {
   if (!/\d{4}년 \d{1,2}월 \d{1,2}일/.test(m[1])) bad(f + ' — 근거 및 출처에 확인일 없음');
 }
 
+/* 출처 섹션은 tools/sources.js 가 원본이다. 페이지를 손으로 고쳤거나 원본을 고치고
+   반영을 잊었으면 여기서 걸린다 → node tools/sources.js 로 다시 쓴다. */
+{
+  const SRC = require('../tools/sources.js');
+  const listed = new Set(Object.keys(SRC.PAGES).map((p) => (p ? p + '/' : '') + 'index.html'));
+  for (const f of files) {
+    const h = read(f);
+    if (h.includes('자주 묻는 질문</h2>') && !listed.has(f)) bad(f + ' — tools/sources.js PAGES 에 없음');
+  }
+  for (const p of Object.keys(SRC.PAGES)) {
+    const f = (p ? p + '/' : '') + 'index.html';
+    if (!fs.existsSync(path.join(root, f))) { bad('tools/sources.js — 없는 페이지: ' + f); continue; }
+    const h = read(f);
+    if (SRC.apply(p, h) !== h) bad(f + ' — 출처 섹션이 tools/sources.js 와 다름 (node tools/sources.js 실행)');
+  }
+}
+
 console.log(fail ? '\n문제 ' + fail + '건 (' + files.length + '개 파일)' : '검사 통과 — 문제 0건 (' + files.length + '개 파일)');
 process.exit(fail ? 1 : 0);

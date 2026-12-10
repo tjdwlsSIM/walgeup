@@ -28,6 +28,8 @@ walgeup-note/
 ├── 404.html
 ├── sitemap.xml · robots.txt · ads.txt · favicon.ico
 ├── assets/                 # common.css · common.js · 아이콘
+├── tools/
+│   └── sources.js              # '근거 및 출처' 섹션 원본 — 고친 뒤 node tools/sources.js ★
 ├── tests/
 │   ├── baseline.json           # 계산기 회귀테스트 기준값 ★
 │   ├── run.js                  # 계산기 회귀 — baseline.json 을 읽어 구동
@@ -58,6 +60,10 @@ walgeup-note/
 **출처**
 - 1차 출처(법령·고시·공단·부처 발표) 우선. **개인 블로그의 수치는 근거로 쓰지 않는다.**
 - 확정되지 않은 제도(심의 중·예상치)는 변경으로 처리하지 않고 "미확정 관찰"로만 기록
+
+- 계산기·가이드의 **'근거 및 출처' 섹션은 `tools/sources.js` 가 원본**이다. 페이지 HTML 을
+  직접 고치지 말고 그 파일을 고친 뒤 `node tools/sources.js` 로 반영한다.
+  FAQ 가 있는 새 페이지를 만들면 `PAGES` 에 등록해야 `check-content.js` 를 통과한다
 
 **테스트 기준값을 고치지 않는다 ★**
 - `tests/baseline.json` 은 계산기 7종의 검증된 기대값이다.
