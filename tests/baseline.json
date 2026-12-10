@@ -410,6 +410,73 @@
         "capped": "상한 미발표 · 하한액 적용"
       },
       "note": "하한액은 최저임금 연동으로 자동 상승하지만 상한액은 별도 정책 결정이라 발표가 늦다. 2027년은 확정 하한 68,480원이 미발표라 빌려온 2026년 상한 68,100원을 넘어 역전됐다. 역전을 방어하지 않으면 월 344만원 이상 소득자에게 법정 하한보다 380원 낮은 금액이 나온다 (소정급여일수 270일 기준 102,600원 과소). 상한액이 하한액보다 낮게 고시되는 일은 없으므로 빌려온 상한이 하한 아래면 쓰지 않는다. 2027년 상한액 확정치가 발표되면 YEAR_DATA 의 uiMax 를 고치고 unconfirmed 에서 'uiMax' 를 지운 뒤, 이 케이스의 기대값도 실제 상한액으로 갱신한다."
+    },
+    {
+      "id": "overtime-5plus",
+      "name": "연장·야간·휴일수당 (5인 이상)",
+      "page": "overtime/index.html",
+      "source": [
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "hourly": 12000,
+        "hours": {
+          "ot": 10,
+          "night": 4,
+          "holiday": 10
+        }
+      },
+      "expect": {
+        "ot": 180000,
+        "holiday": 192000,
+        "night": 24000,
+        "total": 396000
+      },
+      "note": "연장 12,000×10×1.5=180,000 / 휴일 12,000×(8×1.5+2×2.0)=192,000 / 야간 가산 12,000×4×0.5=24,000 — 근로기준법 제56조"
+    },
+    {
+      "id": "overtime-under5",
+      "name": "연장·야간·휴일수당 (5인 미만)",
+      "page": "overtime/index.html",
+      "source": [
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "hourly": 12000,
+        "hours": {
+          "ot": 10,
+          "night": 4,
+          "holiday": 10
+        }
+      },
+      "expect": {
+        "ot": 120000,
+        "holiday": 120000,
+        "night": 0,
+        "total": 240000
+      },
+      "note": "상시 5인 미만은 제56조 미적용(시행령 별표 1) — 가산 없이 일한 시간분 1.0배, 야간 가산 0"
+    },
+    {
+      "id": "overtime-from-monthly",
+      "name": "월급 → 통상시급 → 연장수당",
+      "page": "overtime/index.html",
+      "source": [
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "monthlySalary": 2600000,
+        "weekHours": 40,
+        "otHours": 10
+      },
+      "expect": {
+        "hourlyOrdinary": 12440,
+        "ot": 186603
+      },
+      "note": "2,600,000 ÷ 209 = 12,440.19 / ×10시간×1.5 = 186,602.9 → 186,603"
     }
   ],
   "ui_checks": [

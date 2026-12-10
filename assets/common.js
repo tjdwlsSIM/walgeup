@@ -268,6 +268,28 @@ function juhyuPay(weekHours, hourly){
   return Math.min(weekHours, 40) / 40 * 8 * hourly;
 }
 
+/* ── 연장·야간·휴일근로 수당 (근로기준법 제56조) ─────────────────
+   통상시급 × 시간 × 배율. 검증 가능한 순수 함수.
+   · 연장근로(1일 8시간·1주 40시간 초과): 1.5배 — 일한 시간분 1.0 + 가산 0.5
+   · 휴일근로 8시간 이내 1.5배, 8시간 초과분 2.0배 (제56조 제2항)
+     휴일근로는 연장근로 가산을 또 얹지 않는다 (2018-03-20 개정으로 정리)
+   · 야간근로(22시~06시): 가산 0.5배만. 그 시간의 기본 임금은 소정근로라면
+     월급에, 연장·휴일이라면 위 1.5배에 이미 들어 있다. 그래서 야간 시간은
+     연장·휴일 시간과 겹쳐도 따로 입력받아 0.5배를 더한다
+   · 상시 5인 미만 사업장(small=true)은 제56조가 적용되지 않는다
+     (근로기준법 시행령 별표 1) → 가산 없이 일한 시간분 1.0배, 야간 가산 0
+   반환: { ot, holiday, night, total } — 각각 원 단위 반올림, total 은 반올림한 값의 합 */
+function overtimePay(hourly, h, small){
+  const ot = Number(h.ot) || 0, night = Number(h.night) || 0, hol = Number(h.holiday) || 0;
+  const holIn = Math.min(hol, 8), holOver = Math.max(hol - 8, 0);
+  const r = small
+    ? { ot: hourly * ot, holiday: hourly * hol, night: 0 }
+    : { ot: hourly * ot * 1.5, holiday: hourly * (holIn * 1.5 + holOver * 2), night: hourly * night * 0.5 };
+  r.ot = Math.round(r.ot); r.holiday = Math.round(r.holiday); r.night = Math.round(r.night);
+  r.total = r.ot + r.holiday + r.night;
+  return r;
+}
+
 /* ── 실업급여(구직급여) 계산 ─────────────────────────────────────
    상·하한액과 소정급여일수는 2026년 기준(변경 금지). 검증 가능한 순수 함수 */
 /* 1일 상·하한액은 YEAR_DATA[연도].uiMax / uiMin 에만 둔다 (사본 금지) */

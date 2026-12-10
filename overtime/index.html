@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 연도 갱신 필요 지점: 배율(1.5·2.0·0.5)은 근로기준법 제56조 고정값. 최저시급 비교는 YEAR_DATA 를 쓴다. 5인 미만 적용 확대 법안이 통과되면 FAQ·안내 문구를 갱신 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연장·야간·휴일수당 계산기: 통상시급으로 가산수당 계산 | 월급노트</title>
+<meta name="description" content="시급이나 월급, 연장·야간·휴일근로 시간을 넣으면 근로기준법 제56조 배율(1.5배·2배·야간 50%)로 수당을 계산합니다. 5인 미만 사업장 모드 지원.">
+<meta property="og:title" content="연장·야간·휴일수당 계산기">
+<meta property="og:description" content="야근·주말 근무에 붙는 1.5배·2배 수당을 통상시급 기준으로 계산하세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://walgeupnote.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://walgeupnote.com/overtime/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=block" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/common.css">
+<script src="../assets/common.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "주 40시간을 넘지 않았는데 하루 8시간을 넘으면 연장근로인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 1일 8시간 또는 1주 40시간 중 하나라도 넘긴 시간이 연장근로입니다. 예를 들어 월·화에 10시간씩, 수·목·금에 6시간씩 일해 주 38시간이라도 월·화의 2시간씩 모두 4시간은 연장근로이고, 통상시급의 1.5배를 받습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "밤 10시 이후에 연장근로를 하면 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연장근로 가산과 야간근로 가산이 함께 붙어 통상시급의 2배가 됩니다. 이 계산기에서는 그 시간을 연장근로 시간과 야간근로 시간 양쪽에 모두 넣으면 됩니다. 연장 1.5배에 야간 가산 0.5배가 더해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아르바이트도 연장수당을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 있습니다. 상시 5인 이상 사업장이라면 아르바이트도 1일 8시간·1주 40시간을 넘긴 시간에 1.5배를 받습니다. 또 단시간근로자는 계약서에 정한 근로시간을 넘겨 일하면 법정 근로시간 이내라도 그 초과 시간에 통상임금의 50% 이상을 더 받습니다(기간제 및 단시간근로자 보호 등에 관한 법률 제6조)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "포괄임금제라서 연장수당이 월급에 포함됐다고 하는데 더 받을 수 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "포괄임금 약정이 있어도 실제 연장·야간·휴일근로로 계산한 법정수당이 약정 금액보다 많으면 그 차액을 청구할 수 있습니다. 근로시간을 산정하기 어려운 경우가 아니라면 근로자에게 불리한 포괄임금 약정은 그 부분이 인정되지 않는다는 것이 판례의 입장입니다. 출퇴근 기록을 남겨 두고 고용노동부(☎1350)에 상담하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5인 미만 사업장은 연장수당을 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상시 5인 미만 사업장에는 근로기준법 제56조의 가산 규정이 적용되지 않아 1.5배·2배 가산은 없습니다. 다만 연장·휴일에 일한 시간만큼의 임금(1배)은 당연히 받아야 합니다. 5인 미만 사업장으로 적용을 넓히는 법안은 국회에 계류 중이며 아직 시행 일정은 정해지지 않았습니다(2026년 12월 10일 작성 시점 기준)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "연장·야간·휴일수당 계산기",
+  "url": "https://walgeupnote.com/overtime/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": 0, "priceCurrency": "KRW"}
+}
+</script>
+<style>
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios .checkline{flex:1;min-width:150px}
+.mult{font-size:13px;color:var(--sub);font-weight:400}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9046947251634562" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="/">월급노트<small>일하는 사람의 계산기</small></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="calcnav" aria-label="계산기 종류 선택">
+    <a class="chip" href="/annual-leave/">연차수당</a>
+    <a class="chip" href="/weekly-holiday/">주휴수당</a>
+    <a class="chip on" href="/overtime/" aria-current="page">연장·야간수당</a>
+    <a class="chip" href="/salary/">연봉 실수령액</a>
+    <a class="chip" href="/severance/">퇴직금</a>
+    <a class="chip" href="/insurance/">4대보험</a>
+    <a class="chip" href="/unemployment/">실업급여</a>
+    <a class="chip" href="/minimum-wage/">최저임금</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-head">
+      <h1>연장·야간·휴일수당 계산기</h1>
+      <div class="yrsel yrsel-title"><button type="button" class="yr yr-lg" aria-haspopup="menu" aria-expanded="false" onclick="toggleYearMenu(event)"><span class="yr-label">2026년 기준</span><svg class="yr-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="yrmenu" hidden></div></div>
+    </div>
+    <p>정해진 시간보다 더 일했거나, 밤 10시 이후나 휴일에 일했다면 통상시급에 가산한 수당을 받아야 합니다. 시급이나 월급, 그리고 시간별로 일한 시간을 넣으세요.</p>
+    <p class="basis">산정 기준: 근로기준법 제56조 · 연장 <b>1.5배</b> · 휴일 8시간 이내 <b>1.5배</b>, 초과 <b>2배</b> · 야간 가산 <b>50%</b></p>
+  </div>
+
+  <div class="card">
+    <div class="card-b">
+      <div class="tabs" role="tablist" aria-label="임금 입력 방식">
+        <button role="tab" id="tab-h" aria-selected="true" onclick="setOtMode('h')">시급으로 입력</button>
+        <button role="tab" id="tab-m" aria-selected="false" onclick="setOtMode('m')">월급으로 입력</button>
+      </div>
+
+      <div class="grid">
+        <div class="field" id="f-hourly">
+          <label for="in-hourly">통상시급 <span class="hint" data-minhint="wage">2026년 최저시급 10,320원</span></label>
+          <div class="inwrap"><input type="text" class="money" id="in-hourly" inputmode="numeric" placeholder="10,320" data-minph="wage"><span class="unit">원</span></div>
+        </div>
+        <div class="field" id="f-monthly" style="display:none">
+          <label for="in-monthly">월 통상임금 <span class="hint">기본급 + 매달 고정으로 받는 수당</span></label>
+          <div class="inwrap"><input type="text" class="money" id="in-monthly" inputmode="numeric" placeholder="2,600,000"><span class="unit">원</span></div>
+        </div>
+        <div class="field" id="f-week" style="display:none">
+          <label for="in-week">1주 소정근로시간 <span class="hint">계약서상 시간, 보통 40</span></label>
+          <div class="inwrap"><input type="number" id="in-week" min="1" max="40" step="0.5" placeholder="40"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label for="in-ot">연장근로 시간 <span class="hint">1일 8시간·1주 40시간 초과분</span></label>
+          <div class="inwrap"><input type="number" id="in-ot" min="0" step="0.5" placeholder="0"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label for="in-night">야간근로 시간 <span class="hint">밤 10시~아침 6시, 연장·휴일과 겹쳐도 입력</span></label>
+          <div class="inwrap"><input type="number" id="in-night" min="0" step="0.5" placeholder="0"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label for="in-hol">휴일근로 시간 <span class="hint">주휴일·공휴일 등에 일한 시간 합계</span></label>
+          <div class="inwrap"><input type="number" id="in-hol" min="0" step="0.5" placeholder="0"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label>사업장 규모 <span class="hint">상시 근로자 수</span></label>
+          <div class="radios">
+            <label class="checkline"><input type="radio" name="size" value="5" checked> 5인 이상</label>
+            <label class="checkline"><input type="radio" name="size" value="4"> 5인 미만</label>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="calcOvertime()">수당 계산하기</button>
+
+      <div class="result" id="res-ot" aria-live="polite">
+        <div class="slip">
+          <div class="stamp" aria-hidden="true">산출</div>
+          <h3>연장·야간·휴일수당 산출내역</h3>
+          <table>
+            <tr><td>통상시급</td><td id="o-hourly">-</td></tr>
+            <tr><td>연장근로수당 <span class="mult" id="o-ot-m"></span></td><td id="o-ot">-</td></tr>
+            <tr><td>휴일근로수당 <span class="mult" id="o-hol-m"></span></td><td id="o-hol">-</td></tr>
+            <tr><td>야간근로 가산수당 <span class="mult" id="o-night-m"></span></td><td id="o-night">-</td></tr>
+            <tr class="total"><td>합계 (세전)</td><td id="o-total">-</td></tr>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" onclick="copyResult('#res-ot','연장·야간·휴일수당 산출내역')">계산 결과 복사하기</button>
+          <button class="btn ghost" onclick="copyLink()">결과 링크 복사</button>
+          <button class="btn ghost" onclick="saveSlipImage('#res-ot .slip','월급노트-연장야간휴일수당.png')">이미지로 저장</button>
+        </div>
+        <div class="note" id="ot-note"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="info">
+
+    <section>
+      <h2>연장·야간·휴일수당이란?</h2>
+      <p>근로기준법 제56조는 법정 근로시간을 넘기거나, 밤에 일하거나, 휴일에 일한 근로자에게 통상임금에 일정 비율을 더해 지급하도록 정합니다. 법정 근로시간은 1일 8시간, 1주 40시간입니다(제50조). 이를 넘긴 시간이 연장근로이고, 밤 10시부터 다음 날 아침 6시 사이가 야간근로, 주휴일·공휴일처럼 쉬기로 정한 날에 일한 것이 휴일근로입니다.</p>
+      <div class="formula"><b>수당 = 통상시급 × 일한 시간 × 배율</b><br>(배율은 아래 표, 5인 미만 사업장은 가산 없이 1배)</div>
+    </section>
+
+    <section>
+      <h2>배율 한눈에 보기</h2>
+      <div class="table-scroll"><table>
+        <tr><th>근로 유형</th><th>배율</th><th>근거</th></tr>
+        <tr><td>연장근로</td><td>1.5배</td><td>제56조 제1항</td></tr>
+        <tr><td>휴일근로 8시간 이내</td><td>1.5배</td><td>제56조 제2항 제1호</td></tr>
+        <tr><td>휴일근로 8시간 초과분</td><td>2배</td><td>제56조 제2항 제2호</td></tr>
+        <tr><td>야간근로 (소정근로시간 안)</td><td>0.5배 가산</td><td>제56조 제3항</td></tr>
+        <tr><td>연장 + 야간</td><td>2배</td><td>1.5배 + 야간 0.5배</td></tr>
+        <tr><td>휴일 8시간 이내 + 야간</td><td>2배</td><td>1.5배 + 야간 0.5배</td></tr>
+        <tr><td>휴일 8시간 초과 + 야간</td><td>2.5배</td><td>2배 + 야간 0.5배</td></tr>
+      </table></div>
+      <p>휴일에 8시간을 넘겨 일해도 휴일 가산(1.5배·2배)과 연장 가산을 또 겹쳐 붙이지는 않습니다. 2018년 법 개정으로 휴일근로 가산은 제56조 제2항 기준으로만 계산하도록 정리됐습니다.</p>
+    </section>
+
+    <section>
+      <h2>통상시급은 이렇게 구합니다</h2>
+      <p>월급제라면 <b>월 통상임금 ÷ 월 소정근로시간</b>이 통상시급입니다. 주 40시간 근무자의 월 소정근로시간은 주휴시간을 포함한 209시간입니다. 위 계산기의 <b>월급으로 입력</b> 탭이 이 계산을 대신합니다.</p>
+      <p>통상임금에는 기본급뿐 아니라 매달 정해진 대로 주는 직무수당·자격수당 같은 고정 수당이 들어갑니다. 2024년 12월 19일 대법원 전원합의체 판결(2020다247190) 이후에는 지급일에 재직해야 받는 정기상여금처럼 조건이 붙은 임금도, 소정근로의 대가로 정기적·일률적으로 준다면 통상임금에 포함됩니다. 이 판결은 선고일 이후 근로에 대한 법정수당부터 적용됩니다. 자세한 구분은 <a href="/guides/tongsang-imgeum/">통상임금 vs 평균임금</a>에 정리했습니다.</p>
+    </section>
+
+    <section>
+      <h2>5인 미만 사업장과 단시간근로자</h2>
+      <ul>
+        <li><b>상시 5인 미만 사업장</b>에는 제56조가 적용되지 않아 가산이 없습니다(근로기준법 시행령 별표 1). 다만 일한 시간만큼의 임금은 받아야 합니다. 계산기에서 5인 미만을 고르면 1배로 계산합니다</li>
+        <li>5인 미만 사업장으로 근로기준법 적용을 넓히는 법안은 국회에 계류 중이며, 아직 통과되지 않았습니다(2026년 12월 10일 작성 시점 기준)</li>
+        <li><b>단시간근로자</b>(아르바이트 등)는 상시 5인 이상 사업장이라면 계약서에 정한 시간을 넘겨 일한 시간에 대해 법정 근로시간 이내라도 50% 이상 가산을 받습니다(기간제 및 단시간근로자 보호 등에 관한 법률 제6조). 이 경우 그 초과 시간을 연장근로 칸에 넣으면 됩니다</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>이 계산기가 하지 않는 것</h2>
+      <ul>
+        <li><b>어떤 시간이 연장근로인지 판정</b>하지는 않습니다. 1일 8시간·1주 40시간을 넘긴 시간을 직접 세어 넣어 주세요</li>
+        <li>탄력적·선택적 근로시간제, 교대제, 재량근로처럼 연장근로를 따지는 방식이 다른 제도는 반영하지 않습니다</li>
+        <li>포괄임금 약정으로 이미 받은 고정 연장수당은 빼지 않습니다. 결과에서 받은 금액을 빼면 차액을 볼 수 있습니다</li>
+        <li>결과는 세전 금액입니다. 4대보험과 소득세는 빠지지 않았습니다</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>주 40시간을 넘지 않았는데 하루 8시간을 넘으면 연장근로인가요?</summary>
+        <div class="a">네. 1일 8시간 또는 1주 40시간 중 하나라도 넘긴 시간이 연장근로입니다. 예를 들어 월·화에 10시간씩, 수·목·금에 6시간씩 일해 주 38시간이라도 월·화의 2시간씩 모두 4시간은 연장근로이고, 통상시급의 1.5배를 받습니다.</div>
+      </details>
+      <details>
+        <summary>밤 10시 이후에 연장근로를 하면 어떻게 계산하나요?</summary>
+        <div class="a">연장근로 가산과 야간근로 가산이 함께 붙어 통상시급의 2배가 됩니다. 이 계산기에서는 그 시간을 연장근로 시간과 야간근로 시간 양쪽에 모두 넣으면 됩니다. 연장 1.5배에 야간 가산 0.5배가 더해집니다.</div>
+      </details>
+      <details>
+        <summary>아르바이트도 연장수당을 받을 수 있나요?</summary>
+        <div class="a">받을 수 있습니다. 상시 5인 이상 사업장이라면 아르바이트도 1일 8시간·1주 40시간을 넘긴 시간에 1.5배를 받습니다. 또 단시간근로자는 계약서에 정한 근로시간을 넘겨 일하면 법정 근로시간 이내라도 그 초과 시간에 통상임금의 50% 이상을 더 받습니다(기간제 및 단시간근로자 보호 등에 관한 법률 제6조).</div>
+      </details>
+      <details>
+        <summary>포괄임금제라서 연장수당이 월급에 포함됐다고 하는데 더 받을 수 없나요?</summary>
+        <div class="a">포괄임금 약정이 있어도 실제 연장·야간·휴일근로로 계산한 법정수당이 약정 금액보다 많으면 그 차액을 청구할 수 있습니다. 근로시간을 산정하기 어려운 경우가 아니라면 근로자에게 불리한 포괄임금 약정은 그 부분이 인정되지 않는다는 것이 판례의 입장입니다. 출퇴근 기록을 남겨 두고 고용노동부(☎1350)에 상담하세요.</div>
+      </details>
+      <details>
+        <summary>5인 미만 사업장은 연장수당을 못 받나요?</summary>
+        <div class="a">상시 5인 미만 사업장에는 근로기준법 제56조의 가산 규정이 적용되지 않아 1.5배·2배 가산은 없습니다. 다만 연장·휴일에 일한 시간만큼의 임금(1배)은 당연히 받아야 합니다. 5인 미만 사업장으로 적용을 넓히는 법안은 국회에 계류 중이며 아직 시행 일정은 정해지지 않았습니다(2026년 12월 10일 작성 시점 기준).</div>
+      </details>
+    </section>
+
+    <section class="sources">
+      <h2>근거 및 출처</h2>
+      <ul>
+        <li><a href="https://www.law.go.kr/법령/근로기준법/제50조" target="_blank" rel="noopener">근로기준법 제50조(근로시간)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/근로기준법/제53조" target="_blank" rel="noopener">근로기준법 제53조(연장 근로의 제한)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/근로기준법/제56조" target="_blank" rel="noopener">근로기준법 제56조(연장·야간 및 휴일 근로)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/근로기준법시행령/제6조" target="_blank" rel="noopener">근로기준법 시행령 제6조(통상임금)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/기간제및단시간근로자보호등에관한법률/제6조" target="_blank" rel="noopener">기간제 및 단시간근로자 보호 등에 관한 법률 제6조(단시간근로자의 초과근로 제한)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://scourt.go.kr/sjudge/1734594587787_164947.pdf" target="_blank" rel="noopener">대법원 2024. 12. 19. 선고 2020다247190 전원합의체 판결(통상임금)</a></li>
+        <li><a href="https://1350.moel.go.kr/" target="_blank" rel="noopener">고용노동부 고객상담센터(☎1350)</a></li>
+      </ul>
+      <p class="note">위 법령·기관 자료는 <b>2026년 12월 10일</b>에 확인했습니다. 법령은 개정될 수 있으니 최신 조문은 국가법령정보센터에서 다시 확인하세요.</p>
+    </section>
+
+    <section>
+      <h2>함께 보면 좋은 가이드</h2>
+      <div class="cards">
+        <a class="cardlink" href="/guides/overtime-pay/">
+          <h3>연장·야간·휴일수당 계산법, 1.5배와 2배가 붙는 기준</h3>
+          <p>배율이 겹칠 때 계산법과 월급 260만 원 직장인의 실제 계산 예시를 정리했습니다.</p>
+        </a>
+        <a class="cardlink" href="/guides/tongsang-imgeum/">
+          <h3>통상임금 vs 평균임금, 뭐가 다를까?</h3>
+          <p>연장수당은 통상임금, 퇴직금은 평균임금. 어떤 수당이 어느 임금으로 계산되는지 정리했습니다.</p>
+        </a>
+        <a class="cardlink" href="/guides/wage-theft/">
+          <h3>떼인 월급 받는 법: 임금체불 진정부터 법률구조까지</h3>
+          <p>못 받은 연장수당도 임금체불입니다. 증거 모으기부터 진정 절차까지.</p>
+        </a>
+      </div>
+      <p class="note">노동법·급여 가이드 전체는 <a href="/guides/">가이드 목록</a>에서 볼 수 있습니다.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="/">홈</a>
+      <a href="/annual-leave/">연차수당</a>
+      <a href="/overtime/">연장·야간수당</a>
+      <a href="/salary/">연봉 실수령액</a>
+      <a href="/severance/">퇴직금</a>
+      <a href="/insurance/">4대보험</a>
+      <a href="/unemployment/">실업급여</a>
+      <a href="/minimum-wage/">최저임금</a>
+      <a href="/guides/">가이드</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/about/">사이트 소개</a>
+    </nav>
+    본 계산기는 근로기준법과 연도별 최저임금 고시를 기준으로 한 참고용 도구입니다. 개별 사정에 따라 실제 금액과 차이가 있을 수 있으며, 법적 판단이 필요한 경우 고용노동부(☎1350) 또는 공인노무사와 상담하시기 바랍니다.<br>
+    © 2026 월급노트 · 문의: simsj0930@gmail.com
+  </div>
+</footer>
+
+<script>
+let otMode = 'h';   // h: 시급 입력 / m: 월급 입력
+
+function setOtMode(m){
+  otMode = m;
+  document.getElementById('tab-h').setAttribute('aria-selected', String(m==='h'));
+  document.getElementById('tab-m').setAttribute('aria-selected', String(m==='m'));
+  document.getElementById('f-hourly').style.display  = m==='h' ? '' : 'none';
+  document.getElementById('f-monthly').style.display = m==='m' ? '' : 'none';
+  document.getElementById('f-week').style.display    = m==='m' ? '' : 'none';
+  document.getElementById('res-ot').classList.remove('show');
+}
+
+function isSmall(){ return document.querySelector('input[name="size"]:checked').value === '4'; }
+
+function calcOvertime(){
+  let hourly;
+  if(otMode === 'h'){
+    hourly = num('in-hourly');
+    if(!hourly){ alert('통상시급을 입력해 주세요.'); return; }
+  } else {
+    const monthly = num('in-monthly'), week = num('in-week') || 40;
+    if(!monthly){ alert('월 통상임금을 입력해 주세요.'); return; }
+    hourly = hourlyFromMonthly(monthly, week);          // 공통 함수: 주휴 포함 월 유급시간으로 나눔
+  }
+  const hours = { ot: num('in-ot'), night: num('in-night'), holiday: num('in-hol') };
+  if(!hours.ot && !hours.night && !hours.holiday){ alert('연장·야간·휴일근로 시간 중 하나 이상을 입력해 주세요.'); return; }
+  const small = isSmall();
+  const r = overtimePay(hourly, hours, small);         // 공통 함수 (근로기준법 제56조)
+
+  document.getElementById('o-hourly').textContent = fmt(hourly)+' 원';
+  document.getElementById('o-ot').textContent     = fmt(r.ot)+' 원';
+  document.getElementById('o-hol').textContent    = fmt(r.holiday)+' 원';
+  document.getElementById('o-night').textContent  = fmt(r.night)+' 원';
+  document.getElementById('o-total').textContent  = fmt(r.total)+' 원';
+  document.getElementById('o-ot-m').textContent    = hours.ot ? '('+hours.ot+'시간 × '+(small?'1':'1.5')+'배)' : '';
+  const hi = Math.min(hours.holiday, 8), ho = Math.max(hours.holiday - 8, 0);
+  document.getElementById('o-hol-m').textContent   = !hours.holiday ? '' : small ? '('+hours.holiday+'시간 × 1배)'
+    : '('+hi+'시간 × 1.5배'+(ho ? ' + '+ho+'시간 × 2배' : '')+')';
+  document.getElementById('o-night-m').textContent = hours.night ? '('+hours.night+'시간 × '+(small?'0':'0.5')+'배)' : '';
+
+  const note = document.getElementById('ot-note');
+  const Y = yearData();
+  if(hourly < Y.minWage){
+    note.className = 'note warn';
+    note.textContent = '통상시급('+fmt(hourly)+'원)이 '+getYear()+'년 최저시급 '+fmt(Y.minWage)+'원보다 낮습니다. 월급으로 입력했다면 매달 고정으로 받는 수당이 빠지지 않았는지 확인하세요. 실제로 낮다면 최저임금 위반 소지가 있습니다.';
+  } else if(small){
+    note.className = 'note warn';
+    note.textContent = '상시 5인 미만 사업장은 근로기준법 제56조 가산이 적용되지 않아 일한 시간분(1배)만 계산했습니다. 세전 금액입니다.';
+  } else {
+    note.className = 'note';
+    note.textContent = '야간 시간은 연장·휴일 시간과 겹쳐도 따로 0.5배를 더했습니다. 세전 금액이며, 포괄임금으로 이미 받은 고정 연장수당이 있다면 이 금액에서 빼서 차액을 확인하세요.';
+  }
+
+  setShareParams({ m: otMode, hourly: otMode==='h' ? hourly : '', monthly: otMode==='m' ? num('in-monthly') : '',
+    week: otMode==='m' ? num('in-week') : '', ot: hours.ot || '', night: hours.night || '', hol: hours.holiday || '', s: small ? '4' : '' });
+  showResult('res-ot');
+}
+
+/* 연도 전환 시 — 결과가 떠 있으면 재계산(최저시급 비교 문구가 연도를 따른다) */
+window.onYearChange = function(){
+  if(document.getElementById('res-ot').classList.contains('show')) calcOvertime();
+};
+
+/* 공유된 링크로 접속 시 입력 복원 후 자동 계산 */
+document.addEventListener('DOMContentLoaded', ()=>{
+  const q = new URLSearchParams(location.search);
+  if(!q.has('ot') && !q.has('night') && !q.has('hol')) return;
+  setOtMode(q.get('m') === 'm' ? 'm' : 'h');
+  fillInput('in-hourly', q.get('hourly')); fillInput('in-monthly', q.get('monthly')); fillInput('in-week', q.get('week'));
+  fillInput('in-ot', q.get('ot')); fillInput('in-night', q.get('night')); fillInput('in-hol', q.get('hol'));
+  if(q.get('s') === '4') document.querySelector('input[name="size"][value="4"]').checked = true;
+  calcOvertime();
+});
+</script>
+</body>
+</html>

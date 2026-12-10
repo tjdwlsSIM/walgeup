@@ -71,6 +71,8 @@ const PAGES = {
   '': ['mwTbl','mw2027','ei46','eid68','np88','nhd44','ltc9','eid12'],
   'annual-leave': ['lsa60','lsa61','lsd6','lsa36','moel'],
   'weekly-holiday': ['lsa55','lsd30','lsa18','mwTbl','c1350'],
+  'overtime': ['lsa50','lsa53','lsa56','lsd6','pt6','sc2024','c1350'],
+  'guides/overtime-pay': ['lsa50','lsa56','lsd6','pt6','sc2024','lsa49'],
   'salary': ['np88','nhd44','ltc9','eid12','it47','it55','nts'],
   'severance': ['rp4','rp8','rp9','lsa2','nts'],
   'insurance': ['np88','nhd44','ltc9','eid12','nps','nhis'],

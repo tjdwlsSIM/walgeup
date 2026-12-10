@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 연도 갱신 필요 지점: 계산 예시의 월급·최저시급 비교, 5인 미만 확대 법안 상태(2026년 12월 10일 작성 시점 기준) -->
+<title>연장·야간·휴일수당 계산법, 1.5배와 2배가 붙는 기준 | 월급노트</title>
+<meta name="description" content="연장근로 1.5배, 휴일 8시간 초과 2배, 야간 50% 가산이 언제 붙고 겹치면 어떻게 계산하는지, 월급 260만 원 사례로 단계별로 정리했습니다.">
+<meta property="og:title" content="연장·야간·휴일수당 계산법, 1.5배와 2배가 붙는 기준">
+<meta property="og:description" content="야근·주말 근무 수당이 1.5배인지 2배인지, 겹칠 때 계산법과 실제 예시까지.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://walgeupnote.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://walgeupnote.com/guides/overtime-pay/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=block" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/common.css">
+<script src="../../assets/common.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "토요일에 일하면 휴일근로인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대부분의 주 5일 사업장에서 토요일은 휴일이 아니라 일하지 않기로 한 휴무일입니다. 그래서 토요일 근무는 휴일근로가 아니라 1주 40시간을 넘긴 연장근로로 보고 1.5배를 받습니다. 취업규칙이나 단체협약에서 토요일을 유급휴일로 정했다면 휴일근로가 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "휴일에 8시간 넘게 일하면 연장수당도 따로 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 휴일근로는 8시간까지 1.5배, 8시간을 넘긴 시간은 2배로 계산하고, 여기에 연장근로 가산을 또 얹지는 않습니다. 다만 밤 10시 이후라면 야간 가산 0.5배는 더해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "통상임금에 상여금도 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정기적·일률적으로 소정근로의 대가로 주는 상여금이라면 들어갑니다. 2024년 12월 19일 대법원 전원합의체 판결로 지급일 재직 조건이 붙은 정기상여금도 통상임금에 포함될 수 있게 됐고, 이 법리는 선고일 이후 근로에 대한 법정수당부터 적용됩니다. 실적에 따라 달라지는 성과급은 통상임금이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "못 받은 연장수당은 언제까지 청구할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "임금채권의 소멸시효는 3년입니다(근로기준법 제49조). 퇴사 뒤에도 청구할 수 있으며, 출퇴근 기록·업무 메신저·교통카드 내역처럼 일한 시간을 보여 주는 자료를 모아 관할 지방고용노동청에 진정하면 됩니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"홈","item":"https://walgeupnote.com/"},
+    {"@type":"ListItem","position":2,"name":"노동법·급여 가이드","item":"https://walgeupnote.com/guides/"},
+    {"@type":"ListItem","position":3,"name":"연장·야간·휴일수당 계산법, 1.5배와 2배가 붙는 기준","item":"https://walgeupnote.com/guides/overtime-pay/"}
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9046947251634562" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="/">월급노트<small>일하는 사람의 계산기</small></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="calcnav" aria-label="가이드 탐색">
+    <a class="chip" href="/guides/">가이드 목록</a>
+  </nav>
+
+  <div class="hero">
+    <h1>연장·야간·휴일수당 계산법, 1.5배와 2배가 붙는 기준</h1>
+    <p>야근이나 주말 근무를 했을 때 받는 돈은 "1.5배"라는 말만 알려져 있고, 언제 2배가 되는지, 밤에 일하면 얼마가 더 붙는지는 헷갈리기 쉽습니다. 근로기준법 제56조가 정한 세 가지 가산과, 그것이 겹칠 때 계산법을 실제 숫자로 정리했습니다. 이 글의 수치는 2026년 기준입니다.</p>
+  </div>
+
+  <div class="info">
+
+    <section>
+      <h2>세 가지 수당, 기준이 되는 시간이 다릅니다</h2>
+      <div class="table-scroll"><table>
+        <tr><th>구분</th><th>언제</th><th>배율</th></tr>
+        <tr><td>연장근로</td><td>1일 8시간 또는 1주 40시간을 넘긴 시간</td><td>1.5배</td></tr>
+        <tr><td>야간근로</td><td>밤 10시부터 다음 날 아침 6시 사이</td><td>0.5배 가산</td></tr>
+        <tr><td>휴일근로</td><td>주휴일·공휴일 등 쉬기로 정한 날</td><td>8시간까지 1.5배, 넘긴 시간 2배</td></tr>
+      </table></div>
+      <p>연장근로는 "하루"와 "한 주" 두 기준 중 하나만 넘어도 됩니다. 주 38시간만 일했더라도 어느 하루에 10시간을 일했다면 그날의 2시간은 연장근로입니다. 반대로 하루 8시간씩 주 6일을 일했다면 마지막 날 8시간이 1주 40시간을 넘긴 연장근로입니다.</p>
+      <p>야간근로는 다른 두 가지와 성격이 다릅니다. 시간대에 붙는 가산이라, 정해진 근무시간 안의 야간이면 그 시간 임금은 이미 월급에 들어 있고 0.5배만 더 받습니다.</p>
+    </section>
+
+    <section>
+      <h2>겹치면 더합니다</h2>
+      <p>야간 가산은 연장·휴일 가산과 따로 붙습니다. 그래서 밤 10시 이후 연장근로는 1.5배에 0.5배를 더해 2배, 휴일 8시간을 넘긴 밤 시간은 2배에 0.5배를 더해 2.5배가 됩니다.</p>
+      <p>휴일근로와 연장근로는 겹쳐 붙이지 않습니다. 2018년 3월 법 개정으로 휴일근로는 8시간까지 1.5배, 넘긴 시간 2배로만 계산하도록 정리됐습니다.</p>
+      <div class="note warn">토요일은 대부분 "휴일"이 아니라 "휴무일"입니다. 주 5일 근무 사업장에서 토요일에 일했다면 휴일근로가 아니라 연장근로(1.5배)로 계산합니다. 8시간을 넘겨도 2배가 되지 않습니다.</div>
+    </section>
+
+    <section>
+      <h2>월급 260만 원 직장인, 실제로 계산해 보겠습니다</h2>
+      <p>주 40시간 근무, 매달 고정으로 받는 통상임금이 260만 원인 상시 5인 이상 사업장 근로자가 한 달 동안 평일에 10시간을 더 일했고(그중 2시간은 밤 10시 이후), 일요일(주휴일)에 하루 10시간을 일한 경우입니다.</p>
+      <div class="formula"><b>① 통상시급</b> = 2,600,000원 ÷ 209시간 = 12,440원</div>
+      <div class="formula"><b>② 연장근로수당</b> = 12,440원 × 10시간 × 1.5 = 186,603원</div>
+      <div class="formula"><b>③ 야간근로 가산</b> = 12,440원 × 2시간 × 0.5 = 12,440원</div>
+      <div class="formula"><b>④ 휴일근로수당</b> = 12,440원 × (8시간 × 1.5 + 2시간 × 2) = 199,043원</div>
+      <p>합계는 <b>398,086원</b>(세전)입니다. 통상시급은 소수점까지 계산한 값(12,440.19원)을 써서 원 단위에서 반올림했습니다. 같은 조건이 상시 5인 미만 사업장이라면 가산 없이 248,804원입니다. <a href="/overtime/">연장·야간·휴일수당 계산기</a>에 같은 숫자를 넣으면 이 결과를 확인할 수 있습니다.</p>
+      <p>209시간은 주 40시간에 유급 주휴 8시간을 더한 48시간에 한 달 평균 주 수(4.345주)를 곱한 값입니다. 이 계산의 원리는 <a href="/guides/minimum-wage-monthly/">2026 최저시급으로 주 40시간 일하면 월급은?</a>에서 자세히 설명했습니다.</p>
+    </section>
+
+    <section>
+      <h2>통상시급을 낮게 잡는 실수</h2>
+      <p>가산수당이 적게 나오는 가장 흔한 이유는 통상시급을 기본급만으로 계산하는 것입니다. 통상임금에는 매달 정해진 대로 주는 직무수당·자격수당·정기상여금처럼 소정근로의 대가로 정기적·일률적으로 주는 임금이 들어갑니다.</p>
+      <p>2024년 12월 19일 대법원 전원합의체 판결(2020다247190)은 통상임금의 요건에서 "고정성"을 빼고, 지급일에 재직해야 받는 정기상여금도 통상임금이 될 수 있다고 판례를 바꿨습니다. 이 법리는 선고일 이후 제공한 근로에 대한 법정수당부터 적용됩니다. 어떤 수당이 들어가는지는 <a href="/guides/tongsang-imgeum/">통상임금 vs 평균임금</a>에 정리했습니다.</p>
+    </section>
+
+    <section>
+      <h2>5인 미만 사업장과 아르바이트</h2>
+      <ul>
+        <li><b>상시 5인 미만 사업장</b>에는 제56조의 가산 규정이 적용되지 않습니다(근로기준법 시행령 별표 1). 1.5배·2배 가산은 없지만, 더 일한 시간만큼의 임금은 받아야 합니다. 적용을 넓히는 법안은 국회에 계류 중이고 아직 통과되지 않았습니다(2026년 12월 10일 작성 시점 기준).</li>
+        <li><b>아르바이트 등 단시간근로자</b>는 상시 5인 이상 사업장이라면 계약서에 정한 시간을 넘겨 일한 시간에 대해, 1일 8시간·1주 40시간 이내라도 50% 이상 가산을 받습니다(기간제 및 단시간근로자 보호 등에 관한 법률 제6조). 하루 4시간 계약인데 6시간을 일했다면 2시간은 1.5배입니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>토요일에 일하면 휴일근로인가요?</summary>
+        <div class="a">대부분의 주 5일 사업장에서 토요일은 휴일이 아니라 일하지 않기로 한 휴무일입니다. 그래서 토요일 근무는 휴일근로가 아니라 1주 40시간을 넘긴 연장근로로 보고 1.5배를 받습니다. 취업규칙이나 단체협약에서 토요일을 유급휴일로 정했다면 휴일근로가 됩니다.</div>
+      </details>
+      <details>
+        <summary>휴일에 8시간 넘게 일하면 연장수당도 따로 받나요?</summary>
+        <div class="a">아니요. 휴일근로는 8시간까지 1.5배, 8시간을 넘긴 시간은 2배로 계산하고, 여기에 연장근로 가산을 또 얹지는 않습니다. 다만 밤 10시 이후라면 야간 가산 0.5배는 더해집니다.</div>
+      </details>
+      <details>
+        <summary>통상임금에 상여금도 들어가나요?</summary>
+        <div class="a">정기적·일률적으로 소정근로의 대가로 주는 상여금이라면 들어갑니다. 2024년 12월 19일 대법원 전원합의체 판결로 지급일 재직 조건이 붙은 정기상여금도 통상임금에 포함될 수 있게 됐고, 이 법리는 선고일 이후 근로에 대한 법정수당부터 적용됩니다. 실적에 따라 달라지는 성과급은 통상임금이 아닙니다.</div>
+      </details>
+      <details>
+        <summary>못 받은 연장수당은 언제까지 청구할 수 있나요?</summary>
+        <div class="a">임금채권의 소멸시효는 3년입니다(근로기준법 제49조). 퇴사 뒤에도 청구할 수 있으며, 출퇴근 기록·업무 메신저·교통카드 내역처럼 일한 시간을 보여 주는 자료를 모아 관할 지방고용노동청에 진정하면 됩니다.</div>
+      </details>
+    </section>
+
+    <section class="sources">
+      <h2>근거 및 출처</h2>
+      <ul>
+        <li><a href="https://www.law.go.kr/법령/근로기준법/제50조" target="_blank" rel="noopener">근로기준법 제50조(근로시간)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/근로기준법/제56조" target="_blank" rel="noopener">근로기준법 제56조(연장·야간 및 휴일 근로)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/근로기준법시행령/제6조" target="_blank" rel="noopener">근로기준법 시행령 제6조(통상임금)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/기간제및단시간근로자보호등에관한법률/제6조" target="_blank" rel="noopener">기간제 및 단시간근로자 보호 등에 관한 법률 제6조(단시간근로자의 초과근로 제한)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://scourt.go.kr/sjudge/1734594587787_164947.pdf" target="_blank" rel="noopener">대법원 2024. 12. 19. 선고 2020다247190 전원합의체 판결(통상임금)</a></li>
+        <li><a href="https://www.law.go.kr/법령/근로기준법/제49조" target="_blank" rel="noopener">근로기준법 제49조(임금의 시효)</a> <span>국가법령정보센터</span></li>
+      </ul>
+      <p class="note">위 법령·기관 자료는 <b>2026년 12월 10일</b>에 확인했습니다. 법령은 개정될 수 있으니 최신 조문은 국가법령정보센터에서 다시 확인하세요.</p>
+    </section>
+
+    <section>
+      <h2>관련 계산기·가이드</h2>
+      <div class="cards">
+        <a class="cardlink" href="/overtime/">
+          <h3>연장·야간·휴일수당 계산기</h3>
+          <p>시급이나 월급, 일한 시간을 넣으면 배율대로 수당을 계산합니다. 5인 미만 모드 지원.</p>
+        </a>
+        <a class="cardlink" href="/guides/wage-theft/">
+          <h3>떼인 월급 받는 법: 임금체불 진정부터 법률구조까지</h3>
+          <p>못 받은 가산수당도 임금체불입니다. 증거 모으기부터 진정까지.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="note">본 글은 일반적인 정보 제공을 목적으로 작성된 것으로 법률 자문이 아닙니다. 본문의 금액은 <b>2026년 기준</b>이며, 근로시간제도·취업규칙·근로계약에 따라 실제 판단은 달라질 수 있습니다. 구체적인 사안은 고용노동부 상담센터(☎1350) 또는 공인노무사와 상담하시기 바랍니다.</div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="/">홈</a>
+      <a href="/annual-leave/">연차수당</a>
+      <a href="/weekly-holiday/">주휴수당</a>
+      <a href="/overtime/">연장·야간수당</a>
+      <a href="/salary/">연봉 실수령액</a>
+      <a href="/severance/">퇴직금</a>
+      <a href="/insurance/">4대보험</a>
+      <a href="/unemployment/">실업급여</a>
+      <a href="/minimum-wage/">최저임금</a>
+      <a href="/guides/">가이드</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/about/">사이트 소개</a>
+    </nav>
+    본 사이트의 가이드와 계산기는 관련 법령과 고시 기준을 반영한 참고용 자료입니다. 개별 사정에 따라 실제와 차이가 있을 수 있으며, 법적 판단이 필요한 경우 고용노동부(☎1350) 또는 공인노무사와 상담하시기 바랍니다.<br>
+    © 2026 월급노트 · 문의: simsj0930@gmail.com
+  </div>
+</footer>
+
+</body>
+</html>
