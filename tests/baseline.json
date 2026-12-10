@@ -477,6 +477,121 @@
         "ot": 186603
       },
       "note": "2,600,000 ÷ 209 = 12,440.19 / ×10시간×1.5 = 186,602.9 → 186,603"
+    },
+    {
+      "id": "parental-leave-normal",
+      "name": "육아휴직 급여 일반 12개월",
+      "page": "parental-leave/index.html",
+      "source": [
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "monthlyWage": 3000000,
+        "months": 12,
+        "type": "normal"
+      },
+      "expect": {
+        "monthly": [
+          2500000,
+          2500000,
+          2500000,
+          2000000,
+          2000000,
+          2000000,
+          1600000,
+          1600000,
+          1600000,
+          1600000,
+          1600000,
+          1600000
+        ],
+        "total": 23100000
+      },
+      "note": "상한 250·250·250·200·200·200, 7개월째부터 80%(240만)→상한 160만. 합계 2,310만 = 정책브리핑 2025-01-03 '혼자 연 최대 2,310만 원'과 일치 — 고용보험법 시행령 제95조"
+    },
+    {
+      "id": "parental-leave-sixsix",
+      "name": "6+6 부모육아휴직제 12개월(1인)",
+      "page": "parental-leave/index.html",
+      "source": [
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "monthlyWage": 5000000,
+        "months": 12,
+        "type": "sixsix"
+      },
+      "expect": {
+        "monthly": [
+          2500000,
+          2500000,
+          3000000,
+          3500000,
+          4000000,
+          4500000,
+          1600000,
+          1600000,
+          1600000,
+          1600000,
+          1600000,
+          1600000
+        ],
+        "total": 29600000
+      },
+      "note": "제95조의3 제1항 상한 250·250·300·350·400·450 + 7개월째부터 160. 1인 2,960만 ×2 = 부부 5,920만 = 정책브리핑 '부부합산 5,920만 원'과 일치"
+    },
+    {
+      "id": "parental-leave-floor",
+      "name": "육아휴직 급여 하한 적용",
+      "page": "parental-leave/index.html",
+      "source": [
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "monthlyWage": 800000,
+        "months": 7,
+        "type": "normal"
+      },
+      "expect": {
+        "monthly": [
+          800000,
+          800000,
+          800000,
+          800000,
+          800000,
+          800000,
+          700000
+        ],
+        "total": 5500000
+      },
+      "note": "1~6개월 100%(80만), 7개월째 80%=64만 < 하한 70만 → 70만"
+    },
+    {
+      "id": "parental-leave-single",
+      "name": "한부모 육아휴직 급여 4개월",
+      "page": "parental-leave/index.html",
+      "source": [
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "monthlyWage": 3500000,
+        "months": 4,
+        "type": "single"
+      },
+      "expect": {
+        "monthly": [
+          3000000,
+          3000000,
+          3000000,
+          2000000
+        ],
+        "total": 11000000
+      },
+      "note": "제95조의3 제3항: 1~3개월 상한 300만, 4개월째 상한 200만"
     }
   ],
   "ui_checks": [

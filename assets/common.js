@@ -290,6 +290,42 @@ function overtimePay(hourly, h, small){
   return r;
 }
 
+/* ── 육아휴직 급여 (고용보험법 시행령 제95조·제95조의3) ─────────────
+   월 통상임금 × 지급률, 월별 상한·하한 적용. 검증 가능한 순수 함수.
+   · normal(일반, 제95조 제1항): 1~3개월 100%·상한 250만 / 4~6개월 100%·상한 200만
+   · sixsix(6+6 부모육아휴직제, 제95조의3 제1항): 생후 18개월 이내 부모 모두 휴직 시
+     각자 1~6개월 100%, 상한 250·250·300·350·400·450만
+   · single(한부모, 제95조의3 제3항): 1~3개월 100%·상한 300만 / 4~6개월 100%·상한 200만
+   · 7개월째부터는 모두 80%·상한 160만. 하한은 모두 월 70만
+   2025-01-01 개정(대통령령, 2024-12-24)으로 사후지급금이 없어져 휴직 중 전액 지급.
+   ★ 이 값은 연도별 YEAR_DATA 가 아니라 시행령 고정값이다. 시행령이 바뀌면 여기를 고친다.
+   1개월 미만 기간의 일할 계산(제95조 제3항)은 다루지 않는다 — 개월 단위만.
+   반환: { rows:[{ month, rate, cap, pay, limited }], total }  (원 단위) */
+const PARENTAL_CAPS = {                         // 1~6개월째 월 상한(원)
+  normal: [2500000, 2500000, 2500000, 2000000, 2000000, 2000000],
+  sixsix: [2500000, 2500000, 3000000, 3500000, 4000000, 4500000],
+  single: [3000000, 3000000, 3000000, 2000000, 2000000, 2000000]
+};
+const PARENTAL_LATER = { rate: 0.8, cap: 1600000 };   // 7개월째부터
+const PARENTAL_FLOOR = 700000;
+function parentalLeavePay(monthlyWage, months, type){
+  const caps = PARENTAL_CAPS[type] || PARENTAL_CAPS.normal;
+  const rows = [];
+  let total = 0;
+  for(let m = 1; m <= months; m++){
+    const early = m <= 6;
+    const rate = early ? 1 : PARENTAL_LATER.rate;
+    const cap = early ? caps[m - 1] : PARENTAL_LATER.cap;
+    const raw = monthlyWage * rate;
+    let pay = Math.min(raw, cap), limited = raw > cap ? '상한' : '';
+    if(pay < PARENTAL_FLOOR){ pay = PARENTAL_FLOOR; limited = '하한'; }
+    pay = Math.round(pay);
+    rows.push({ month: m, rate, cap, pay, limited });
+    total += pay;
+  }
+  return { rows, total };
+}
+
 /* ── 실업급여(구직급여) 계산 ─────────────────────────────────────
    상·하한액과 소정급여일수는 2026년 기준(변경 금지). 검증 가능한 순수 함수 */
 /* 1일 상·하한액은 YEAR_DATA[연도].uiMax / uiMin 에만 둔다 (사본 금지) */

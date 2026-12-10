@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 갱신 필요 지점: 상한·하한·지급률은 assets/common.js PARENTAL_CAPS (고용보험법 시행령 제95조·제95조의3). 시행령 개정 시 본문 표·FAQ 와 함께 갱신 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>육아휴직 급여 계산기: 월별 지급액·6+6·한부모 | 월급노트</title>
+<meta name="description" content="월 통상임금과 휴직 개월 수를 넣으면 육아휴직 급여를 월별로 계산합니다. 첫 3개월 상한 250만 원, 6+6 부모육아휴직제, 한부모 특례까지 시행령 기준으로 반영.">
+<meta property="og:title" content="육아휴직 급여 계산기">
+<meta property="og:description" content="휴직 몇 개월째에 얼마를 받는지, 6+6이면 얼마인지 월별로 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://walgeupnote.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://walgeupnote.com/parental-leave/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=block" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/common.css">
+<script src="../assets/common.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "육아휴직 급여는 언제, 어떻게 신청하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "고용보험 피보험단위기간이 180일 이상이고 30일 이상 육아휴직을 한 경우, 휴직 시작 1개월 후부터 휴직이 끝난 뒤 12개월 이내에 고용24나 관할 고용센터에서 신청합니다. 매달 신청해도 되고 몇 달 치를 모아 신청해도 됩니다. 기한을 넘기면 받을 수 없으니 주의하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 통상임금에는 어떤 금액을 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "육아휴직을 시작한 날 기준의 월 통상임금입니다. 기본급과 매달 정해진 대로 받는 고정 수당을 더한 금액이며, 정기적·일률적으로 주는 상여금도 들어갈 수 있습니다. 실제 금액은 회사가 고용센터에 제출하는 확인서에 적힌 통상임금으로 정해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "6+6 부모육아휴직제는 언제 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자녀가 생후 18개월이 될 때까지 부모가 모두 육아휴직을 쓰면 적용됩니다. 두 사람의 휴직 기간이 겹치지 않아도 되며, 각자의 첫 6개월에 통상임금 100%를 상한 250·250·300·350·400·450만 원으로 받습니다. 임신 중에 쓴 육아휴직도 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "육아휴직을 1년 넘게 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부모가 각각 3개월 이상 육아휴직을 쓰면 각자 1년 6개월까지 쓸 수 있습니다. 한부모와 중증 장애아동의 부모도 1년 6개월입니다. 7개월째부터는 통상임금의 80%, 월 상한 160만 원이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "육아휴직 급여에도 세금이 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 고용보험법에 따른 육아휴직 급여는 소득세가 붙지 않는 비과세 소득입니다(소득세법 제12조). 계산기 결과가 그대로 받는 금액입니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "육아휴직 급여 계산기",
+  "url": "https://walgeupnote.com/parental-leave/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": 0, "priceCurrency": "KRW"}
+}
+</script>
+<style>
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios .checkline{flex:1;min-width:150px}
+.radios.r3{flex-wrap:nowrap}
+.grid .field.full{grid-column:1/-1}
+.radios.r3 .checkline{min-width:0}
+.mult{font-size:13px;color:var(--sub);font-weight:400}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9046947251634562" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="/">월급노트<small>일하는 사람의 계산기</small></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="calcnav" aria-label="계산기 종류 선택">
+    <a class="chip" href="/annual-leave/">연차수당</a>
+    <a class="chip" href="/weekly-holiday/">주휴수당</a>
+    <a class="chip" href="/overtime/">연장·야간수당</a>
+    <a class="chip" href="/salary/">연봉 실수령액</a>
+    <a class="chip" href="/severance/">퇴직금</a>
+    <a class="chip" href="/insurance/">4대보험</a>
+    <a class="chip" href="/unemployment/">실업급여</a>
+    <a class="chip on" href="/parental-leave/" aria-current="page">육아휴직</a>
+    <a class="chip" href="/minimum-wage/">최저임금</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-head">
+      <h1>육아휴직 급여 계산기</h1>
+      <div class="yrsel yrsel-title"><button type="button" class="yr yr-lg" aria-haspopup="menu" aria-expanded="false" onclick="toggleYearMenu(event)"><span class="yr-label">2026년 기준</span><svg class="yr-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="yrmenu" hidden></div></div>
+    </div>
+    <p>육아휴직 급여는 휴직 몇 개월째인지에 따라 지급률과 상한액이 달라집니다. 휴직을 시작한 날 기준 월 통상임금과 휴직 개월 수를 넣으면 달마다 받는 금액과 총액을 계산합니다.</p>
+    <p class="basis" id="pl-basis">산정 기준: 고용보험법 시행령 제95조·제95조의3 · 첫 3개월 상한 <b>250만 원</b> · 7개월째부터 <b>80%</b>(상한 160만 원) · 하한 <b>70만 원</b></p>
+  </div>
+
+  <div class="card">
+    <div class="card-b">
+      <div class="grid">
+        <div class="field full">
+          <label>적용 유형 <span class="hint">6+6: 생후 18개월 이내 부모가 모두 휴직</span></label>
+          <div class="radios r3">
+            <label class="checkline"><input type="radio" name="pltype" value="normal" checked onchange="setPlType()"> 일반</label>
+            <label class="checkline"><input type="radio" name="pltype" value="sixsix" onchange="setPlType()"> 6+6</label>
+            <label class="checkline"><input type="radio" name="pltype" value="single" onchange="setPlType()"> 한부모</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="in-wage"><span class="who">월 통상임금</span> <span class="hint">휴직 시작일 기준, 기본급 + 고정 수당</span></label>
+          <div class="inwrap"><input type="text" class="money" id="in-wage" inputmode="numeric" placeholder="3,000,000"><span class="unit">원</span></div>
+        </div>
+        <div class="field">
+          <label for="in-months"><span class="who">휴직 개월 수</span> <span class="hint">1~18개월</span></label>
+          <div class="inwrap"><input type="number" id="in-months" min="1" max="18" step="1" placeholder="12"><span class="unit">개월</span></div>
+        </div>
+        <div class="field" id="f-wage2" style="display:none">
+          <label for="in-wage2">배우자 월 통상임금 <span class="hint">배우자 휴직 시작일 기준</span></label>
+          <div class="inwrap"><input type="text" class="money" id="in-wage2" inputmode="numeric" placeholder="3,000,000"><span class="unit">원</span></div>
+        </div>
+        <div class="field" id="f-months2" style="display:none">
+          <label for="in-months2">배우자 휴직 개월 수 <span class="hint">1~18개월</span></label>
+          <div class="inwrap"><input type="number" id="in-months2" min="1" max="18" step="1" placeholder="6"><span class="unit">개월</span></div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="calcParental()">육아휴직 급여 계산하기</button>
+
+      <div class="result" id="res-pl" aria-live="polite">
+        <div class="slip">
+          <div class="stamp" aria-hidden="true">산출</div>
+          <h3>육아휴직 급여</h3>
+          <table id="pl-table"></table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" onclick="copyResult('#res-pl','육아휴직 급여 산출내역')">계산 결과 복사하기</button>
+          <button class="btn ghost" onclick="copyLink()">결과 링크 복사</button>
+          <button class="btn ghost" onclick="saveSlipImage('#res-pl .slip','월급노트-육아휴직급여.png')">이미지로 저장</button>
+        </div>
+        <div class="note" id="pl-note"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="info">
+
+    <section>
+      <h2>육아휴직 급여, 기간별로 이렇게 나옵니다</h2>
+      <p>2025년 1월 1일부터 육아휴직 급여가 올랐고, 예전처럼 일부를 복직 뒤에 주던 사후지급금도 없어져 휴직 중에 전액을 받습니다. 지급률은 휴직을 시작한 날의 월 통상임금을 기준으로 합니다.</p>
+      <div class="table-scroll"><table>
+        <tr><th>휴직 기간</th><th>일반</th><th>6+6 (부모 모두)</th><th>한부모</th></tr>
+        <tr><td>1개월째</td><td>100%, 상한 250만</td><td>100%, 상한 250만</td><td>100%, 상한 300만</td></tr>
+        <tr><td>2개월째</td><td>100%, 상한 250만</td><td>100%, 상한 250만</td><td>100%, 상한 300만</td></tr>
+        <tr><td>3개월째</td><td>100%, 상한 250만</td><td>100%, 상한 300만</td><td>100%, 상한 300만</td></tr>
+        <tr><td>4개월째</td><td>100%, 상한 200만</td><td>100%, 상한 350만</td><td>100%, 상한 200만</td></tr>
+        <tr><td>5개월째</td><td>100%, 상한 200만</td><td>100%, 상한 400만</td><td>100%, 상한 200만</td></tr>
+        <tr><td>6개월째</td><td>100%, 상한 200만</td><td>100%, 상한 450만</td><td>100%, 상한 200만</td></tr>
+        <tr><td>7개월째부터</td><td colspan="3">80%, 상한 160만 (세 유형 공통)</td></tr>
+      </table></div>
+      <p>모든 기간의 하한액은 월 70만 원입니다. 통상임금 300만 원인 사람이 혼자 12개월을 쓰면 250만 원 × 3 + 200만 원 × 3 + 160만 원 × 6 = <b>2,310만 원</b>을 받습니다.</p>
+    </section>
+
+    <section>
+      <h2>받을 수 있는 조건</h2>
+      <ul>
+        <li>육아휴직 시작 전까지 고용보험 <b>피보험단위기간이 180일 이상</b>이어야 합니다</li>
+        <li>8세 이하 또는 초등학교 2학년 이하 자녀를 위해 <b>30일 이상</b> 육아휴직을 해야 합니다. 2026년 8월 20일부터 도입된 1주·2주 단위 단기 육아휴직도 급여를 받을 수 있습니다</li>
+        <li>휴직 시작 1개월 후부터 <b>휴직이 끝난 뒤 12개월 이내</b>에 신청해야 합니다</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>이 계산기가 하지 않는 것</h2>
+      <ul>
+        <li>한 달이 안 되는 기간의 일할 계산은 하지 않습니다. 개월 단위로만 계산합니다</li>
+        <li>휴직 중 회사에서 받은 금품이 있으면 급여가 줄어들 수 있는데, 이 감액은 반영하지 않습니다</li>
+        <li>육아기 근로시간 단축 급여는 계산 방식이 달라 다루지 않습니다</li>
+        <li>6+6과 한부모 특례의 세부 요건(자녀 개월 수, 휴직 순서 등)은 판정하지 않습니다. 최종 판단은 관할 고용센터가 합니다</li>
+        <li>2027년 육아휴직 급여 기준이 바뀐다는 발표는 아직 없습니다(2026년 12월 10일 작성 시점 기준)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>육아휴직 급여는 언제, 어떻게 신청하나요?</summary>
+        <div class="a">고용보험 피보험단위기간이 180일 이상이고 30일 이상 육아휴직을 한 경우, 휴직 시작 1개월 후부터 휴직이 끝난 뒤 12개월 이내에 고용24나 관할 고용센터에서 신청합니다. 매달 신청해도 되고 몇 달 치를 모아 신청해도 됩니다. 기한을 넘기면 받을 수 없으니 주의하세요.</div>
+      </details>
+      <details>
+        <summary>월 통상임금에는 어떤 금액을 넣나요?</summary>
+        <div class="a">육아휴직을 시작한 날 기준의 월 통상임금입니다. 기본급과 매달 정해진 대로 받는 고정 수당을 더한 금액이며, 정기적·일률적으로 주는 상여금도 들어갈 수 있습니다. 실제 금액은 회사가 고용센터에 제출하는 확인서에 적힌 통상임금으로 정해집니다.</div>
+      </details>
+      <details>
+        <summary>6+6 부모육아휴직제는 언제 적용되나요?</summary>
+        <div class="a">자녀가 생후 18개월이 될 때까지 부모가 모두 육아휴직을 쓰면 적용됩니다. 두 사람의 휴직 기간이 겹치지 않아도 되며, 각자의 첫 6개월에 통상임금 100%를 상한 250·250·300·350·400·450만 원으로 받습니다. 임신 중에 쓴 육아휴직도 포함됩니다.</div>
+      </details>
+      <details>
+        <summary>육아휴직을 1년 넘게 쓸 수 있나요?</summary>
+        <div class="a">부모가 각각 3개월 이상 육아휴직을 쓰면 각자 1년 6개월까지 쓸 수 있습니다. 한부모와 중증 장애아동의 부모도 1년 6개월입니다. 7개월째부터는 통상임금의 80%, 월 상한 160만 원이 적용됩니다.</div>
+      </details>
+      <details>
+        <summary>육아휴직 급여에도 세금이 붙나요?</summary>
+        <div class="a">아니요. 고용보험법에 따른 육아휴직 급여는 소득세가 붙지 않는 비과세 소득입니다(소득세법 제12조). 계산기 결과가 그대로 받는 금액입니다.</div>
+      </details>
+    </section>
+
+    <section class="sources">
+      <h2>근거 및 출처</h2>
+      <ul>
+        <li><a href="https://www.law.go.kr/법령/고용보험법/제70조" target="_blank" rel="noopener">고용보험법 제70조(육아휴직 급여)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/고용보험법시행령/제95조" target="_blank" rel="noopener">고용보험법 시행령 제95조(육아휴직 급여)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/고용보험법시행령/제95조의3" target="_blank" rel="noopener">고용보험법 시행령 제95조의3(출생 후 18개월 이내의 자녀에 대한 육아휴직 급여 등의 특례)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/남녀고용평등과일ㆍ가정양립지원에관한법률/제19조" target="_blank" rel="noopener">남녀고용평등과 일·가정 양립 지원에 관한 법률 제19조(육아휴직)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148938182" target="_blank" rel="noopener">정책브리핑 — 2025년 고용노동부 달라지는 제도 ① 육아휴직</a></li>
+        <li><a href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24 — 실업급여·육아휴직 급여 신청</a></li>
+      </ul>
+      <p class="note">위 법령·기관 자료는 <b>2026년 12월 10일</b>에 확인했습니다. 법령은 개정될 수 있으니 최신 조문은 국가법령정보센터에서 다시 확인하세요.</p>
+    </section>
+
+    <section>
+      <h2>함께 보면 좋은 가이드</h2>
+      <div class="cards">
+        <a class="cardlink" href="/guides/parental-leave-pay/">
+          <h3>육아휴직 급여, 몇 개월째에 얼마 받나</h3>
+          <p>일반·6+6·한부모 월별 상한, 부부가 나눠 쓸 때 총액, 신청 기한까지 계산 예시로 정리했습니다.</p>
+        </a>
+        <a class="cardlink" href="/guides/tongsang-imgeum/">
+          <h3>통상임금 vs 평균임금, 뭐가 다를까?</h3>
+          <p>육아휴직 급여는 통상임금 기준입니다. 어떤 수당이 통상임금에 들어가는지 정리했습니다.</p>
+        </a>
+      </div>
+      <p class="note">노동법·급여 가이드 전체는 <a href="/guides/">가이드 목록</a>에서 볼 수 있습니다.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="/">홈</a>
+      <a href="/annual-leave/">연차수당</a>
+      <a href="/overtime/">연장·야간수당</a>
+      <a href="/salary/">연봉 실수령액</a>
+      <a href="/severance/">퇴직금</a>
+      <a href="/insurance/">4대보험</a>
+      <a href="/unemployment/">실업급여</a>
+      <a href="/parental-leave/">육아휴직</a>
+      <a href="/minimum-wage/">최저임금</a>
+      <a href="/guides/">가이드</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/about/">사이트 소개</a>
+    </nav>
+    본 계산기는 근로기준법과 연도별 최저임금 고시를 기준으로 한 참고용 도구입니다. 개별 사정에 따라 실제 금액과 차이가 있을 수 있으며, 법적 판단이 필요한 경우 고용노동부(☎1350) 또는 공인노무사와 상담하시기 바랍니다.<br>
+    © 2026 월급노트 · 문의: simsj0930@gmail.com
+  </div>
+</footer>
+
+<script>
+function plType(){ return document.querySelector('input[name="pltype"]:checked').value; }
+const PL_LABEL = { normal:'일반', sixsix:'6+6 부모육아휴직제', single:'한부모' };
+
+/* 6+6 이면 배우자 입력칸을 보이고 내 입력칸 이름을 '내 …' 로 바꾼다 */
+function setPlType(){
+  const six = plType() === 'sixsix';
+  document.getElementById('f-wage2').style.display = six ? '' : 'none';
+  document.getElementById('f-months2').style.display = six ? '' : 'none';
+  const who = document.querySelectorAll('.who');
+  who[0].textContent = six ? '내 월 통상임금' : '월 통상임금';
+  who[1].textContent = six ? '내 휴직 개월 수' : '휴직 개월 수';
+  document.getElementById('res-pl').classList.remove('show');
+}
+
+/* 같은 금액·지급률·상한 여부가 이어지는 달을 한 줄로 묶는다 (7~12개월째 160만 × 6 등) */
+function plRows(r){
+  const out = [];
+  r.rows.forEach(x => {
+    const last = out[out.length - 1];
+    if(last && last.pay === x.pay && last.rate === x.rate && last.limited === x.limited){ last.to = x.month; }
+    else out.push({ from: x.month, to: x.month, pay: x.pay, rate: x.rate, limited: x.limited });
+  });
+  return out.map(g => {
+    const n = g.to - g.from + 1;
+    const label = (n > 1 ? g.from+'~'+g.to : g.from)+'개월째 <span class="mult">('+(g.rate*100)+'%'+(g.limited ? ', '+g.limited+' 적용' : '')+')</span>';
+    return '<tr><td>'+label+'</td><td>'+fmt(g.pay)+' 원'+(n > 1 ? ' × '+n : '')+'</td></tr>';
+  }).join('');
+}
+
+function calcParental(){
+  const type = plType(), six = type === 'sixsix';
+  const wage = num('in-wage'), months = Math.round(num('in-months'));
+  if(!wage){ alert('월 통상임금을 입력해 주세요.'); return; }
+  if(!months || months < 1 || months > 18){ alert('휴직 개월 수를 1~18 사이로 입력해 주세요.'); return; }
+  let wage2 = 0, months2 = 0;
+  if(six){
+    wage2 = num('in-wage2'); months2 = Math.round(num('in-months2'));
+    if(!wage2 || !months2 || months2 < 1 || months2 > 18){
+      alert('6+6은 부모가 모두 육아휴직을 써야 적용됩니다. 배우자의 월 통상임금과 휴직 개월 수(1~18)를 입력해 주세요.'); return;
+    }
+  }
+  const r = parentalLeavePay(wage, months, type);      // 공통 함수 (시행령 제95조·제95조의3)
+  let html = '<tr><td>적용 유형</td><td>'+PL_LABEL[type]+'</td></tr>';
+  if(six){
+    const r2 = parentalLeavePay(wage2, months2, type);
+    html += '<tr><td><b>본인</b> ('+months+'개월)</td><td></td></tr>' + plRows(r)
+      + '<tr><td>본인 소계</td><td>'+fmt(r.total)+' 원</td></tr>'
+      + '<tr><td><b>배우자</b> ('+months2+'개월)</td><td></td></tr>' + plRows(r2)
+      + '<tr><td>배우자 소계</td><td>'+fmt(r2.total)+' 원</td></tr>'
+      + '<tr class="total"><td>부부 합계</td><td>'+fmt(r.total + r2.total)+' 원</td></tr>';
+  } else {
+    html += plRows(r) + '<tr class="total"><td>총 '+months+'개월 합계</td><td>'+fmt(r.total)+' 원</td></tr>';
+  }
+  document.getElementById('pl-table').innerHTML = html;
+
+  /* 1년을 넘는 휴직: 부모가 각각 3개월 이상(6+6 에서 확인 가능) 또는 한부모·중증 장애아동 부모 */
+  const note = document.getElementById('pl-note');
+  const over12 = months > 12 || months2 > 12;
+  if(six && over12 && (months < 3 || months2 < 3)){
+    note.className = 'note warn';
+    note.textContent = '1년을 넘겨 쓰려면 부모가 각각 3개월 이상 육아휴직을 써야 합니다. 한 사람이 3개월 미만이면 각자 1년까지만 쓸 수 있습니다. 육아휴직 급여는 비과세입니다.';
+  } else if(!six && type === 'normal' && months > 12){
+    note.className = 'note warn';
+    note.textContent = '일반 육아휴직은 1년까지입니다. 부모가 각각 3개월 이상 쓰거나 중증 장애아동의 부모인 경우에 1년 6개월까지 쓸 수 있습니다(부부가 함께 쓰는 경우는 6+6을 고르세요). 육아휴직 급여는 비과세입니다.';
+  } else if(six){
+    note.className = 'note';
+    note.textContent = '각자의 첫 6개월(쓴 개월 수만큼)에 6+6 상한을 적용했습니다. 특례는 자녀가 생후 18개월이 될 때까지 쓴 휴직에 적용되므로, 그 뒤에 쓴 기간이 있으면 실제 금액이 다를 수 있습니다. 비과세라 이 금액이 그대로 지급됩니다.';
+  } else {
+    note.className = 'note';
+    note.textContent = '휴직 시작일 기준 월 통상임금으로 계산했습니다. 육아휴직 급여는 비과세라 이 금액이 그대로 지급되며, 휴직 중 회사에서 받은 금품이 있으면 줄어들 수 있습니다.';
+  }
+
+  if(getYear() === 2027) note.textContent += ' ' + PL_2027;
+  setShareParams({ wage, months, t: type === 'normal' ? '' : type, wage2: six ? wage2 : '', months2: six ? months2 : '' });
+  showResult('res-pl');
+}
+
+/* 육아휴직 급여 상·하한은 연도별 고시가 아니라 고용보험법 시행령 고정값이다.
+   2027년을 골라도 같은 시행령으로 계산하고, 바뀐다는 발표가 없다는 사실을 밝힌다. */
+const PL_2027 = '2027년에 육아휴직 급여 기준이 바뀐다는 발표가 없어 현행 시행령 기준으로 계산했습니다(2026년 12월 10일 작성 시점 기준).';
+window.onYearChange = function(y){
+  const b = document.getElementById('pl-basis');
+  if(b) b.innerHTML = '산정 기준: '+(y === 2027 ? '2027년 — 현행 시행령 적용(변경 발표 없음) · ' : '')
+    + '고용보험법 시행령 제95조·제95조의3 · 첫 3개월 상한 <b>250만 원</b> · 7개월째부터 <b>80%</b>(상한 160만 원) · 하한 <b>70만 원</b>';
+  if(document.getElementById('res-pl').classList.contains('show')) calcParental();
+};
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const q = new URLSearchParams(location.search);
+  if(!q.has('wage') || !q.has('months')) return;
+  fillInput('in-wage', q.get('wage')); fillInput('in-months', q.get('months'));
+  const t = q.get('t');
+  if(t === 'sixsix' || t === 'single') document.querySelector('input[name="pltype"][value="'+t+'"]').checked = true;
+  setPlType();
+  fillInput('in-wage2', q.get('wage2')); fillInput('in-months2', q.get('months2'));
+  calcParental();
+});
+</script>
+</body>
+</html>

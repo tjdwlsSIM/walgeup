@@ -25,7 +25,7 @@ function loadCommon() {
   const ss = { getItem: () => year, setItem: (k, v) => { year = v; } };
   return new Function('document', 'sessionStorage', 'window', src +
     '; return {monthlyPaidHours,hourlyFromMonthly,juhyuPay,jobseekerDaily,benefitDays,' +
-    'insurancePremiums,ratesData,estimateNet,isUnconfirmed,YEAR_DATA,setYear,coveragePeriodIndex,uiYearOf,overtimePay};')(doc, ss, {});
+    'insurancePremiums,ratesData,estimateNet,isUnconfirmed,YEAR_DATA,setYear,coveragePeriodIndex,uiYearOf,overtimePay,parentalLeavePay};')(doc, ss, {});
 }
 
 /* 페이지 안에 있는 순수 함수 하나를 꺼내 온다 (연차 누적일수). */
@@ -69,6 +69,22 @@ const EVAL = {
   'overtime-from-monthly': (i) => {
     const h = M.hourlyFromMonthly(i.monthlySalary, i.weekHours);
     return { hourlyOrdinary: R(h), ot: M.overtimePay(h, { ot: i.otHours }, false).ot };
+  },
+  'parental-leave-normal': (i) => {
+    const r = M.parentalLeavePay(i.monthlyWage, i.months, i.type);
+    return { monthly: r.rows.map(x => x.pay), total: r.total };
+  },
+  'parental-leave-sixsix': (i) => {
+    const r = M.parentalLeavePay(i.monthlyWage, i.months, i.type);
+    return { monthly: r.rows.map(x => x.pay), total: r.total };
+  },
+  'parental-leave-floor': (i) => {
+    const r = M.parentalLeavePay(i.monthlyWage, i.months, i.type);
+    return { monthly: r.rows.map(x => x.pay), total: r.total };
+  },
+  'parental-leave-single': (i) => {
+    const r = M.parentalLeavePay(i.monthlyWage, i.months, i.type);
+    return { monthly: r.rows.map(x => x.pay), total: r.total };
   },
   'weekly-holiday': (i) => ({ juhyuPay: M.juhyuPay(i.weekHours, i.hourly) }),
   'minimum-wage-pass': (i) => {

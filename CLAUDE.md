@@ -24,6 +24,7 @@ walgeup-note/
 ├── insurance/              # 4대보험 계산기
 ├── unemployment/           # 실업급여 계산기
 ├── minimum-wage/           # 최저임금 위반 체크기
+├── parental-leave/         # 육아휴직 급여 계산기 (상한은 common.js PARENTAL_CAPS)
 ├── guides/                 # 가이드 목록 + 개별 가이드
 ├── about/ · privacy/       # 사이트 소개 · 개인정보처리방침
 ├── 404.html
