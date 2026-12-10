@@ -99,7 +99,7 @@ const PAGES = {
   'guides/salary-250-annual-leave': ['lsa60','lsa61','lsd6'],
   'guides/salary-3000': ['np88','nhd44','ltc9','eid12','it55','nts'],
   'guides/severance-complete': ['rp4','rp8','rp9','lsa2','nts'],
-  'guides/tongsang-imgeum': ['lsa2','lsd6','lsa56','lsa60'],
+  'guides/tongsang-imgeum': ['lsa2','lsd6','sc2024','lsa56','lsa60'],
   'guides/under-1year-resign': ['lsa60','rp4','rp8'],
   'guides/unemployment-2027': ['ei45','ei46','eid68','mwTbl','work24'],
   'guides/unemployment-guide': ['ei40','ei50','work24'],
