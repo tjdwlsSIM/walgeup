@@ -56,6 +56,7 @@ const S = {
   ge19:  ['남녀고용평등과 일·가정 양립 지원에 관한 법률 제19조(육아휴직)', L('남녀고용평등과일ㆍ가정양립지원에관한법률','제19조')],
   pl2025:['정책브리핑 — 2025년 고용노동부 달라지는 제도 ① 육아휴직', 'https://www.korea.kr/news/policyNewsView.do?newsId=148938182'],
   // 4대보험·세금
+  it59:  ['소득세법 제59조(근로소득세액공제)', L('소득세법','제59조')],
   np88:  ['국민연금법 제88조(연금보험료의 부과·징수 등)', L('국민연금법','제88조')],
   nhd44: ['국민건강보험법 시행령 제44조(보험료율 등)', L('국민건강보험법시행령','제44조')],
   ltc9:  ['노인장기요양보험법 제9조(장기요양보험료의 산정)', L('노인장기요양보험법','제9조')],
@@ -73,13 +74,13 @@ const S = {
 };
 const PAGES = {
   '': ['mwTbl','mw2027','ei46','eid68','np88','nhd44','ltc9','eid12'],
-  'annual-leave': ['lsa60','lsa61','lsd6','lsa36','moel'],
+  'annual-leave': ['lsa60','lsa61','lsd6','lsa36','it59','moel'],
   'weekly-holiday': ['lsa55','lsd30','lsa18','mwTbl','c1350'],
   'overtime': ['lsa50','lsa53','lsa56','lsd6','pt6','sc2024','c1350'],
   'guides/overtime-pay': ['lsa50','lsa56','lsd6','pt6','sc2024','lsa49'],
   'parental-leave': ['ei70','eid95','eid953','ge19','pl2025','work24'],
   'guides/parental-leave-pay': ['ei70','eid95','eid953','ge19','pl2025','work24'],
-  'salary': ['np88','nhd44','ltc9','eid12','it47','it55','nts'],
+  'salary': ['np88','nhd44','ltc9','eid12','it47','it55','it59','nts'],
   'severance': ['rp4','rp8','rp9','lsa2','nts'],
   'insurance': ['np88','nhd44','ltc9','eid12','nps','nhis'],
   'unemployment': ['ei40','ei45','ei46','ei50','eid68','work24'],
@@ -97,7 +98,7 @@ const PAGES = {
   'guides/parttime-rights': ['lsa55','lsd30','lsa18','lsa60','rp4','c1350'],
   'guides/resignation-checklist': ['lsa36','lsa60','rp8','rp9','ei40','work24'],
   'guides/salary-250-annual-leave': ['lsa60','lsa61','lsd6'],
-  'guides/salary-3000': ['np88','nhd44','ltc9','eid12','it55','nts'],
+  'guides/salary-3000': ['np88','nhd44','ltc9','eid12','it55','it59','nts'],
   'guides/severance-complete': ['rp4','rp8','rp9','lsa2','nts'],
   'guides/tongsang-imgeum': ['lsa2','lsd6','sc2024','lsa56','lsa60'],
   'guides/under-1year-resign': ['lsa60','rp4','rp8'],

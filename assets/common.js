@@ -158,7 +158,8 @@ const RATES_2027 = Object.assign({}, RATES_2026, { pension:.05, health:.03595,
   care:.004997 /* 2026-10-30 제5차 장기요양위원회 의결 */ });
 
 /* 선택 연도의 요율 묶음. 연도 전환 시 국민연금 요율이 함께 바뀌어야 한다. */
-function ratesData(){ return getYear() === 2027 ? RATES_2027 : RATES_2026; }
+function ratesOf(y){ return y === 2027 ? RATES_2027 : RATES_2026; }
+function ratesData(){ return ratesOf(getYear()); }
 function laborIncomeDeduction(g){            // 근로소득공제(연)
   if(g <= 5e6)  return g*.7;
   if(g <= 15e6) return 3.5e6 + (g-5e6)*.4;
@@ -189,17 +190,65 @@ function basicIncomeTax(base){
   if(base <= 1000000000) return base * 0.42 - 35940000;
   return base * 0.45 - 65940000;
 }
+/* ── 근로소득세액공제 (소득세법 제59조, 국세청 안내 2026-12-10 확인) ──
+   산출세액 130만 이하 55%, 초과분 30% (71만 5천 + …). 총급여별 한도:
+   3,300만 이하 74만 · 7,000만 이하 74만−(총급여−3,300만)×0.008(최소 66만) ·
+   1.2억 이하 66만−(총급여−7,000만)×1/2(최소 50만) · 초과 50만−(총급여−1.2억)×1/2(최소 20만)
+   ★ 2026-12-10 이전에는 이 공제가 빠져 있어 연봉·연차수당 세후 금액의 소득세가
+     실제보다 크게(저소득일수록 2배 가까이) 계산됐다. */
+function laborTaxCredit(calcTax, gross){
+  const c = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.30;
+  let lim;
+  if(gross <= 33e6) lim = 740000;
+  else if(gross <= 70e6) lim = Math.max(740000 - (gross - 33e6) * 0.008, 660000);
+  else if(gross <= 120e6) lim = Math.max(660000 - (gross - 70e6) / 2, 500000);
+  else lim = Math.max(500000 - (gross - 120e6) / 2, 200000);
+  return Math.min(c, lim);
+}
+/* 근로소득 연간 결정세액 추정 (지방소득세 제외). 연봉·연차수당·공무원 월급 계산기가 함께 쓴다.
+   gross: 연간 과세 급여, deps: 인적공제 인원(본인 포함, 1인 150만),
+   insurance: 연간 공제 보험료(국민연금·공무원연금 기여금 + 건강·장기요양·고용보험료 — 연금보험료공제·특별소득공제)
+   근로소득공제 → 과세표준 → 기본세율 → 근로소득세액공제(각 원 미만 절사). 자녀·카드·의료비 등 연말정산 공제는 넣지 않는다 */
+function earnedIncomeTax(gross, deps, insurance){
+  const base = Math.max(gross - laborIncomeDeduction(gross) - Math.max(deps, 1) * 1500000 - insurance, 0);
+  const calc = Math.floor(Math.max(basicIncomeTax(base), 0));           // 원 미만 절사
+  return Math.max(calc - Math.floor(laborTaxCredit(calc, gross)), 0);
+}
+
+/* 연차수당 등 일시금의 세후 추정. 4대보험은 일시금에 요율을 곱하고,
+   소득세는 "일시금을 더한 연간 세액 − 더하지 않은 연간 세액"(본인 1인 기준)에 지방소득세 10% */
 function estimateNet(bonus, monthly){
   const R = ratesData();
   const pension = monthly >= R.pensionCap ? 0 : Math.round(bonus*R.pension);
   const health  = Math.round(bonus*R.health);
   const care    = Math.round(bonus*R.care);
   const emp     = Math.round(bonus*R.emp);
-  const annual  = monthly*12 + bonus;
-  const taxBase = Math.max(annual - laborIncomeDeduction(annual) - 1.5e6 - annual*R.pension, 0);
-  const tax     = Math.round(bonus * marginalRate(taxBase) * 1.1);   // 지방소득세 10% 포함
+  const annual  = monthly*12;
+  const ins0    = (Math.min(monthly, R.pensionCap)*R.pension + monthly*(R.health + R.care + R.emp)) * 12;
+  const t0      = earnedIncomeTax(annual, 1, ins0);
+  const t1      = earnedIncomeTax(annual + bonus, 1, ins0 + pension + health + care + emp);
+  const tax     = Math.round((t1 - t0) * 1.1);                     // 지방소득세 10% 포함
   const deduct  = pension + health + care + emp + tax;
   return { pension, health, care, emp, tax, deduct, net: bonus - deduct };
+}
+
+/* ── 연봉 실수령액 (salary 페이지) — 검증 가능한 순수 함수 ──
+   비과세는 월 금액. 4대보험은 (월급 − 비과세) 기준, 국민연금만 기준소득월액 상한 적용.
+   소득세 = earnedIncomeTax(연간 과세급여, 부양가족 수, 4대보험 근로자 부담 연액) ÷ 12 */
+function salaryNet(annualSalary, taxfree, deps){
+  const R = ratesData();
+  const monthly = annualSalary / 12;
+  const insBase = Math.max(monthly - taxfree, 0);
+  const pension = Math.round(Math.min(insBase, R.pensionCap) * R.pension);
+  const health  = Math.round(insBase * R.health);
+  const care    = Math.round(insBase * R.care);
+  const emp     = Math.round(insBase * R.emp);
+  const annualTaxable = Math.max(annualSalary - taxfree * 12, 0);
+  const yearTax = earnedIncomeTax(annualTaxable, deps, (pension + health + care + emp) * 12);
+  const tax   = Math.round(yearTax / 12);
+  const local = Math.round(yearTax * 0.1 / 12);
+  const deduct = pension + health + care + emp + tax + local;
+  return { monthly, pension, health, care, emp, tax, local, deduct, net: monthly - deduct };
 }
 
 /* ── 4대보험 근로자·사업주 부담 계산 (선택 연도 요율) ─────────────────

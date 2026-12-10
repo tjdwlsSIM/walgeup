@@ -25,7 +25,7 @@ function loadCommon() {
   const ss = { getItem: () => year, setItem: (k, v) => { year = v; } };
   return new Function('document', 'sessionStorage', 'window', src +
     '; return {monthlyPaidHours,hourlyFromMonthly,juhyuPay,jobseekerDaily,benefitDays,' +
-    'insurancePremiums,ratesData,estimateNet,isUnconfirmed,YEAR_DATA,setYear,coveragePeriodIndex,uiYearOf,overtimePay,parentalLeavePay};')(doc, ss, {});
+    'insurancePremiums,ratesData,estimateNet,isUnconfirmed,YEAR_DATA,setYear,coveragePeriodIndex,uiYearOf,overtimePay,parentalLeavePay,salaryNet};')(doc, ss, {});
 }
 
 /* 페이지 안에 있는 순수 함수 하나를 꺼내 온다 (연차 누적일수). */
@@ -86,6 +86,10 @@ const EVAL = {
     const r = M.parentalLeavePay(i.monthlyWage, i.months, i.type);
     return { monthly: r.rows.map(x => x.pay), total: r.total };
   },
+  'salary-net': (i) => {
+    const r = M.salaryNet(i.annualSalary, i.nonTaxable, i.dependents);
+    return { tax: r.tax, local: r.local, deduct: r.deduct, monthlyNet: Math.round(r.net) };
+  },
   'weekly-holiday': (i) => ({ juhyuPay: M.juhyuPay(i.weekHours, i.hourly) }),
   'minimum-wage-pass': (i) => {
     const h = R(M.hourlyFromMonthly(i.monthlySalary, i.weekHours));
@@ -134,8 +138,7 @@ const EVAL = {
 /* 순수 함수로 꺼낼 수 없는 케이스 — DOM 에 묶인 계산이라 브라우저에서 확인해야 한다.
    조용히 건너뛰면 통과한 것처럼 보이므로 개수를 따로 보고한다. */
 const NOT_COVERED = {
-  'severance': 'severance/index.html calcSeverance() 가 DOM 입력에 묶여 있음',
-  'salary-net': 'salary/index.html calcSalary() 가 DOM 입력에 묶여 있음'
+  'severance': 'severance/index.html calcSeverance() 가 DOM 입력에 묶여 있음'
 };
 
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);

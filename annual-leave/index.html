@@ -235,7 +235,7 @@
         <tr><td>건강보험</td><td>3.595%</td><td>전체 7.19% 중 절반</td></tr>
         <tr><td>장기요양보험</td><td>0.4724%</td><td>전체 0.9448% 중 절반</td></tr>
         <tr><td>고용보험</td><td>0.9%</td><td>실업급여 계정</td></tr>
-        <tr><td>소득세·지방소득세</td><td>연봉 구간별 6.6~49.5%</td><td>한계세율 기준 추정</td></tr>
+        <tr><td>소득세·지방소득세</td><td>기본세율 6~45% + 지방소득세 10%</td><td>연차수당을 더한 연간 세액 − 더하지 않은 연간 세액 (근로소득세액공제 반영, 본인 1명 기준)</td></tr>
       </table>
       <p>소득세는 부양가족 수와 비과세 항목에 따라 달라지며, 최종 세액은 연말정산에서 확정됩니다. 계산 결과는 참고용 추정치로 활용해 주세요.</p>
     </section>
@@ -272,6 +272,7 @@
         <li><a href="https://www.law.go.kr/법령/근로기준법/제61조" target="_blank" rel="noopener">근로기준법 제61조(연차 유급휴가의 사용 촉진)</a> <span>국가법령정보센터</span></li>
         <li><a href="https://www.law.go.kr/법령/근로기준법시행령/제6조" target="_blank" rel="noopener">근로기준법 시행령 제6조(통상임금)</a> <span>국가법령정보센터</span></li>
         <li><a href="https://www.law.go.kr/법령/근로기준법/제36조" target="_blank" rel="noopener">근로기준법 제36조(금품 청산)</a> <span>국가법령정보센터</span></li>
+        <li><a href="https://www.law.go.kr/법령/소득세법/제59조" target="_blank" rel="noopener">소득세법 제59조(근로소득세액공제)</a> <span>국가법령정보센터</span></li>
         <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a></li>
       </ul>
       <p class="note">위 법령·기관 자료는 <b>2026년 12월 10일</b>에 확인했습니다. 법령은 개정될 수 있으니 최신 조문은 국가법령정보센터에서 다시 확인하세요.</p>
@@ -431,7 +432,7 @@ function calcPay(){
     note.textContent = '입력하신 급여로 계산한 통상시급('+fmt(hourly)+'원)이 '+getYear()+'년 최저시급 '+fmt(yearData().minWage)+'원보다 낮습니다. 급여 항목이 누락되지 않았는지, 최저임금 위반이 아닌지 확인해 보세요.';
   } else {
     note.className = 'note';
-    note.textContent = '실수령액은 '+getYear()+'년 4대보험 요율(국민연금 '+(getYear()===2027?'10.0':'9.5')+'%·건강보험 7.19%)과 간이 세율로 계산한 추정치입니다. 부양가족 수·비과세 항목·연말정산에 따라 실제 금액과 다를 수 있습니다.' + unconfirmedNote('고용보험 요율과 소득세율') + (extraNote || '');
+    note.textContent = '실수령액은 '+getYear()+'년 4대보험 요율(국민연금 '+(getYear()===2027?'10.0':'9.5')+'%·건강보험 7.19%)과 소득세(연차수당으로 늘어나는 연간 세액, 본인 1명 기준)로 계산한 추정치입니다. 부양가족 수·비과세 항목·연말정산에 따라 실제 금액과 다를 수 있습니다.' + unconfirmedNote('고용보험 요율과 소득세율') + (extraNote || '');
   }
 
   /* 입력값을 URL에 반영 (결과 링크 공유용) */
