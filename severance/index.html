@@ -306,6 +306,14 @@
 
 <script>
 /* ── 퇴직소득세 공제표 (이 수치는 변경 금지) ── */
+/* hire 에 n년을 더한 날 (2월 29일 입사는 평년에 3월 1일로 넘어간다) */
+function addYears(d, n){ const r = new Date(d); r.setFullYear(d.getFullYear() + n); return r; }
+/* hire ~ quit 사이에 꽉 찬 해 수 */
+function calendarYears(hire, quit){
+  let y = quit.getFullYear() - hire.getFullYear();
+  if(addYears(hire, y) > quit) y--;
+  return Math.max(y, 0);
+}
 function serviceDeduction(y){          // 근속연수공제
   if(y <= 5)  return 1000000 * y;
   if(y <= 10) return 5000000 + 2000000 * (y - 5);
@@ -340,7 +348,10 @@ function calcSeverance(){
   const DAY = 86400000;
   const tenureDays = Math.round((quit - hire) / DAY);          // 재직일수
 
-  if(tenureDays < 365){
+  /* 1년 이상 여부·근속연수는 날짜(달력) 기준으로 센다. 일수 ÷ 365 로 세면 2월 29일이 낀
+     기간에서 하루가 남아, 정확히 3년 근무가 근속연수 4년(퇴직소득세 과소)으로 잡혔다 */
+  const fullYears = calendarYears(hire, quit);
+  if(fullYears < 1){
     alert('계속근로기간이 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다.\n(재직일수: '+tenureDays+'일)');
     return;
   }
@@ -353,7 +364,7 @@ function calcSeverance(){
   const total = avgDaily * 30 * (tenureDays / 365);             // 퇴직금
 
   /* ── 퇴직소득세 간이 계산: 근속연수공제 → 환산급여 → 기본세율 → 연분연승 ── */
-  const taxYears = Math.ceil(tenureDays / 365);                     // 근속연수 (1년 미만 단수는 1년)
+  const taxYears = fullYears + (addYears(hire, fullYears) < quit ? 1 : 0);   // 근속연수 (1년 미만 단수는 1년)
   const svcDed   = serviceDeduction(taxYears);
   const conv     = Math.max((total - svcDed) * 12 / taxYears, 0);   // 환산급여
   const convDed  = convertedDeduction(conv);
@@ -363,7 +374,7 @@ function calcSeverance(){
   const localTax  = Math.round(retireTax * 0.1);                    // 지방소득세
   const netTotal  = total - retireTax - localTax;
 
-  const yrs = Math.floor(tenureDays/365);
+  const yrs = fullYears;
   document.getElementById('s-days').textContent = fmt(tenureDays)+' 일 (약 '+yrs+'년)';
   document.getElementById('s-base').textContent = fmt(base)+' 원 / '+days3+'일';
   document.getElementById('s-avg').textContent  = fmt(avgDaily)+' 원';
