@@ -595,6 +595,183 @@
         "total": 11000000
       },
       "note": "제95조의3 제3항: 1~3개월 상한 300만, 4개월째 상한 200만"
+    },
+    {
+      "id": "public-pay-table-spot",
+      "name": "공무원 봉급표 2026 대표값 (일반직·교원·군인)",
+      "page": "public-pay/index.html",
+      "source": [
+        "assets/public-pay.js"
+      ],
+      "year": 2026,
+      "input": {
+        "picks": [
+          [
+            "general",
+            "9급",
+            1
+          ],
+          [
+            "general",
+            "6급",
+            32
+          ],
+          [
+            "general",
+            "1급",
+            23
+          ],
+          [
+            "teacher",
+            "교사",
+            9
+          ],
+          [
+            "teacher",
+            "교사",
+            40
+          ],
+          [
+            "military",
+            "하사",
+            1
+          ],
+          [
+            "military",
+            "소장",
+            13
+          ]
+        ]
+      },
+      "expect": {
+        "base": [
+          2133000,
+          4967800,
+          8001400,
+          2495600,
+          6205700,
+          2133000,
+          7909800
+        ]
+      },
+      "note": "인사혁신처 2026년 봉급표(공무원보수규정 별표 3·11·13) https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/ 2026-12-10 확인"
+    },
+    {
+      "id": "public-pay-general-9",
+      "name": "공무원 월급 — 일반직 9급 1호봉, 근무 1년 미만, 미혼",
+      "page": "public-pay/index.html",
+      "source": [
+        "assets/public-pay.js",
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "year": 2026,
+        "track": "general",
+        "grade": "9급",
+        "step": 1,
+        "years": 0,
+        "deps": 1
+      },
+      "expect": {
+        "base": 2133000,
+        "monthlyGross": 2498000,
+        "holiday": 1279800,
+        "seniority": 213300,
+        "incomeBase": 2586850,
+        "pension": 232817,
+        "health": 92997,
+        "care": 12220,
+        "tax": 40385,
+        "local": 4038,
+        "net": 2115543,
+        "annualGross": 32962200
+      },
+      "note": "봉급 2,133,000 + 정액급식비 160,000 + 직급보조비 175,000(별표 15) + 정근수당 가산금 30,000(별표 2). 기준소득월액 = (과세 월액×12 + 명절휴가비 60%×2 + 정근수당 10%×2)/12. 기여금 9%(공무원연금법 제67조). 소득세: 근로소득공제·인적공제 150만·보험료 공제 후 기본세율 1,076,919 − 근로소득세액공제 55%(소득세법 제59조, 한도 74만) (원 미만 절사 1,076,919 − 592,305) = 484,614 → ÷12 = 40,384.5 → 40,385. 손계산으로 검증"
+    },
+    {
+      "id": "public-pay-teacher",
+      "name": "공무원 월급 — 교사 9호봉, 담임, 근무 3년, 배우자·자녀 1명",
+      "page": "public-pay/index.html",
+      "source": [
+        "assets/public-pay.js",
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "year": 2026,
+        "track": "teacher",
+        "grade": "교사",
+        "step": 9,
+        "years": 3,
+        "homeroom": true,
+        "spouse": true,
+        "kids": 1,
+        "deps": 3
+      },
+      "expect": {
+        "base": 2495600,
+        "rank": 0,
+        "teach": 450000,
+        "family": 90000,
+        "monthlyGross": 3225600,
+        "seniority": 499120,
+        "pension": 305851,
+        "net": 2689869
+      },
+      "note": "교직수당 25만 + 담임 가산금 20만(별표 11), 교사는 직급보조비 없음(별표 15), 가족수당 배우자 4만 + 첫째 5만(제10조), 근무 3년 정근수당 20%(별표 2)"
+    },
+    {
+      "id": "public-pay-military",
+      "name": "공무원 월급 — 군인 대위 5호봉, 근무 7년",
+      "page": "public-pay/index.html",
+      "source": [
+        "assets/public-pay.js",
+        "assets/common.js"
+      ],
+      "year": 2026,
+      "input": {
+        "year": 2026,
+        "track": "military",
+        "grade": "대위",
+        "step": 5,
+        "years": 7,
+        "deps": 1
+      },
+      "expect": {
+        "base": 3330000,
+        "rank": 250000,
+        "addon": 50000,
+        "seniority": 1165500,
+        "incomeBase": 4157250,
+        "pension": 291008,
+        "net": 3084855
+      },
+      "note": "군인연금 기여금 7%(군인연금법 제42조), 대위 직급보조비 25만(별표 15), 근무 7년 정근수당 35%·가산금 5만(별표 2)"
+    },
+    {
+      "id": "public-pay-2027-unconfirmed",
+      "name": "공무원 월급 — 2027년 선택 시 2026년 봉급표 사용(미고시 표시)",
+      "page": "public-pay/index.html",
+      "source": [
+        "assets/public-pay.js"
+      ],
+      "year": 2027,
+      "input": {
+        "year": 2027,
+        "track": "general",
+        "grade": "7급",
+        "step": 10,
+        "years": 12,
+        "deps": 1
+      },
+      "expect": {
+        "base": 3133300,
+        "tableYear": 2026,
+        "unconfirmed": true,
+        "care": 19727
+      },
+      "note": "2027년 봉급표 미고시(2026-12-10 기준) → 2026년 표 + unconfirmed. 장기요양은 2027년 확정 요율 0.4997% 적용"
     }
   ],
   "ui_checks": [

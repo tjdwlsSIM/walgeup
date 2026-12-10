@@ -15,7 +15,9 @@ const B = JSON.parse(fs.readFileSync(path.join(__dirname, 'baseline.json'), 'utf
 /* common.js 는 브라우저 전역 스크립트라 require 되지 않는다.
    DOM·sessionStorage 를 스텁으로 넣고 순수 함수만 꺼내 쓴다. */
 function loadCommon() {
-  const src = fs.readFileSync(path.join(root, 'assets/common.js'), 'utf8');
+  /* public-pay.js 는 공무원 월급 계산기 전용이지만 common.js 의 함수(ratesOf·basicIncomeTax 등)를 쓰므로 이어 붙여 함께 읽는다 */
+  const src = fs.readFileSync(path.join(root, 'assets/common.js'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'assets/public-pay.js'), 'utf8');
   const doc = {
     addEventListener() {}, querySelectorAll: () => [], getElementById: () => null,
     querySelector: () => null,
@@ -25,7 +27,7 @@ function loadCommon() {
   const ss = { getItem: () => year, setItem: (k, v) => { year = v; } };
   return new Function('document', 'sessionStorage', 'window', src +
     '; return {monthlyPaidHours,hourlyFromMonthly,juhyuPay,jobseekerDaily,benefitDays,' +
-    'insurancePremiums,ratesData,estimateNet,isUnconfirmed,YEAR_DATA,setYear,coveragePeriodIndex,uiYearOf,overtimePay,parentalLeavePay,salaryNet};')(doc, ss, {});
+    'insurancePremiums,ratesData,estimateNet,isUnconfirmed,YEAR_DATA,setYear,coveragePeriodIndex,uiYearOf,overtimePay,parentalLeavePay,publicPay,publicBasePay,salaryNet};')(doc, ss, {});
 }
 
 /* 페이지 안에 있는 순수 함수 하나를 꺼내 온다 (연차 누적일수). */
@@ -42,6 +44,8 @@ const R = (n) => Math.round(n);
 const D = (s) => { const [y, mo, d] = s.split('-').map(Number); return new Date(y, mo - 1, d); };
 
 /* id → 기대값과 같은 모양의 실제값을 만든다. baseline 에 없는 키는 만들지 않는다. */
+/* 공무원 월급: 기대값에 있는 키만 비교되므로 결과 전체를 넘긴다 */
+const pp = (i) => M.publicPay(i);
 const EVAL = {
   'annual-leave-monthly': (i) => {
     const h = M.hourlyFromMonthly(i.monthlySalary, i.weekHours);
@@ -86,6 +90,11 @@ const EVAL = {
     const r = M.parentalLeavePay(i.monthlyWage, i.months, i.type);
     return { monthly: r.rows.map(x => x.pay), total: r.total };
   },
+  'public-pay-general-9': (i) => pp(i),
+  'public-pay-teacher': (i) => pp(i),
+  'public-pay-military': (i) => pp(i),
+  'public-pay-2027-unconfirmed': (i) => pp(i),
+  'public-pay-table-spot': (i) => ({ base: i.picks.map(p => M.publicBasePay(p[0], p[1], p[2], 2026)) }),
   'salary-net': (i) => {
     const r = M.salaryNet(i.annualSalary, i.nonTaxable, i.dependents);
     return { tax: r.tax, local: r.local, deduct: r.deduct, monthlyNet: Math.round(r.net) };

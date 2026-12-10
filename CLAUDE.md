@@ -25,6 +25,7 @@ walgeup-note/
 ├── unemployment/           # 실업급여 계산기
 ├── minimum-wage/           # 최저임금 위반 체크기
 ├── parental-leave/         # 육아휴직 급여 계산기 (상한은 common.js PARENTAL_CAPS)
+├── public-pay/             # 공무원·교사·군인 월급 계산기 (봉급표·수당은 assets/public-pay.js)
 ├── guides/                 # 가이드 목록 + 개별 가이드
 ├── about/ · privacy/       # 사이트 소개 · 개인정보처리방침
 ├── 404.html
