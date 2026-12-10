@@ -31,15 +31,24 @@ const YEAR_DATA = {
              careRate 도 2026-10-30 제5차 장기요양위원회 의결로 0.9994% 확정돼 빠졌다 */
           unconfirmed: ['uiMax', 'empRate', 'incomeTax'] }
 };
-const YEAR_DEFAULT = 2026;
+/* 기본 연도 = 오늘이 속한 해(YEAR_DATA 에 있는 범위로 제한).
+   ★ 예전에는 2026 상수였다 — 그대로 두면 2027년 1월 1일 이후에도 첫 화면이 2026년 기준으로
+     계산되고 메뉴에 "2026년 (현재)"가 남는다. 해가 바뀌면 코드 수정 없이 기본값이 넘어가게 했다. */
+const YEAR_KEYS = Object.keys(YEAR_DATA).map(Number).sort((a, b) => a - b);
+function defaultYear(){
+  const now = new Date().getFullYear();
+  return Math.min(Math.max(now, YEAR_KEYS[0]), YEAR_KEYS[YEAR_KEYS.length - 1]);
+}
 
-/* 현재 선택 연도 (sessionStorage 유지, 기본 2026). 2027만 예외 허용 */
+/* 현재 선택 연도 (sessionStorage 유지, 없으면 오늘이 속한 해) */
 function getYear(){
-  try{ return Number(sessionStorage.getItem('wgn-year')) === 2027 ? 2027 : YEAR_DEFAULT; }
-  catch(e){ return YEAR_DEFAULT; }
+  try{
+    const y = Number(sessionStorage.getItem('wgn-year'));
+    return YEAR_DATA[y] ? y : defaultYear();
+  }catch(e){ return defaultYear(); }
 }
 function setYear(y){
-  y = Number(y) === 2027 ? 2027 : YEAR_DEFAULT;
+  y = YEAR_DATA[Number(y)] ? Number(y) : defaultYear();
   try{ sessionStorage.setItem('wgn-year', String(y)); }catch(e){}
   return y;
 }
@@ -95,8 +104,8 @@ function checkDate(el, opts){
   if(!d) return { error: name + '를 다시 확인해 주세요. (연도 4자리, 예: 2026-07-15)' };
   const mn = opts.min && parseDateInput(opts.min);
   const mx = opts.max && parseDateInput(opts.max);
-  if(mn && d < mn) return { error: name + '이(가) 너무 이른 날짜입니다. (' + opts.min + ' 이후로 입력해 주세요)' };
-  if(mx && d > mx) return { error: name + '이(가) 너무 늦은 날짜입니다. (' + opts.max + ' 이전으로 입력해 주세요)' };
+  if(mn && d < mn) return { error: josa(name, '이', '가') + ' 너무 이른 날짜입니다. (' + opts.min + ' 이후로 입력해 주세요)' };
+  if(mx && d > mx) return { error: josa(name, '이', '가') + ' 너무 늦은 날짜입니다. (' + opts.max + ' 이전으로 입력해 주세요)' };
   return { date: d };
 }
 
@@ -470,7 +479,8 @@ function buildYearMenu(sel){
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.year = String(yr);
-    b.textContent = yr === 2026 ? '2026년 (현재)' : '2027년 (예정)';
+    const now = new Date().getFullYear();
+    b.textContent = yr + '년' + (yr === now ? ' (현재)' : yr > now ? ' (예정)' : '');
     b.addEventListener('click', e => { e.stopPropagation(); applyYear(yr); });
     menu.appendChild(b);
   });
@@ -588,9 +598,11 @@ function loadHtml2Canvas(){
   return h2cLoading;
 }
 
-/* ── 가이드 목록: 검색 + 페이지네이션 (guides/index.html에서만 동작) ──
+/* ── 가이드 목록: 키워드 모아 보기 + 검색 + 페이지네이션 (guides/index.html에서만 동작) ──
    · 카드는 HTML에 전부 출력돼 있고(JS 없이도 전체 노출), 여기서 화면 표시만 제어
-   · 검색 중에는 페이지네이션을 숨기고 일치 카드 전부 표시
+   · 키워드(?kw=실업급여)를 고르면 그 키워드 카드만 모아서 페이지를 나눈다.
+     주소에 남으므로 가이드 본문의 키워드 링크·공유 링크로 바로 들어올 수 있다
+   · 검색 중에는 페이지네이션을 숨기고, 선택한 키워드 안에서 일치 카드 전부 표시
    · 페이지 상태는 URL 해시(#page=2)로 남겨 뒤로가기가 동작 */
 document.addEventListener('DOMContentLoaded', () => {
   const list = document.getElementById('guide-list');
@@ -601,52 +613,67 @@ document.addEventListener('DOMContentLoaded', () => {
   const reset = document.getElementById('guide-empty-reset');
   const clearBtn = document.getElementById('guide-search-clear');
   const goBtn = document.getElementById('guide-search-go');
+  const kwBar = document.getElementById('guide-kw');
+  const kwBtns = kwBar ? [...kwBar.querySelectorAll('button[data-kw]')] : [];
   const cards = [...list.querySelectorAll('.cardlink')];
   const PER = 8;
   let page = 1;
+  let kw = '';
 
-  const pageCount = () => Math.max(1, Math.ceil(cards.length / PER));
+  const pool = () => kw ? cards.filter(c => c.dataset.kw === kw) : cards;
+  const pageCount = () => Math.max(1, Math.ceil(pool().length / PER));
   const query = () => (input ? input.value.trim().toLowerCase() : '');
 
-  function readHash(){
+  function readState(){
+    const k = new URLSearchParams(location.search).get('kw') || '';
+    kw = kwBtns.some(b => b.dataset.kw === k) ? k : '';
     const m = location.hash.match(/page=(\d+)/);
     const p = m ? parseInt(m[1], 10) : 1;
-    return Math.min(Math.max(1, p), pageCount());
+    page = Math.min(Math.max(1, p), pageCount());
+  }
+  function syncKwButtons(){
+    kwBtns.forEach(b => {
+      const on = b.dataset.kw === kw;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   }
 
   function scrollTop(){
-    const anchor = (input && input.closest('.guide-search')) || list;
+    const anchor = kwBar || (input && input.closest('.guide-search')) || list;
     anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  /* 검색 모드: 페이저 숨기고 제목·설명에 검색어가 포함된 카드만 표시 */
+  /* 검색 모드: 페이저 숨기고, 선택한 키워드 안에서 검색어가 포함된 카드만 표시 */
   function showSearch(q){
     pager.hidden = true;
+    const inPool = new Set(pool());
     let matched = 0;
     cards.forEach(c => {
-      const hit = c.textContent.toLowerCase().includes(q);
+      const hit = inPool.has(c) && c.textContent.toLowerCase().includes(q);
       c.style.display = hit ? '' : 'none';
       if(hit) matched++;
     });
     empty.hidden = matched > 0;
   }
 
-  /* 페이지네이션 모드: 현재 페이지의 8개만 표시 */
+  /* 페이지네이션 모드: 선택한 키워드 카드 중 현재 페이지의 8개만 표시 */
   function showPage(){
     empty.hidden = true;
+    const items = pool();
     const pc = pageCount();
     if(page > pc) page = pc;
-    if(pc <= 1){                     // 8개 이하면 페이저 자체를 감춤
-      pager.hidden = true;
-      cards.forEach(c => c.style.display = '');
-      return;
-    }
-    pager.hidden = false;
     const start = (page - 1) * PER;
-    cards.forEach((c, i) => {
-      c.style.display = (i >= start && i < start + PER) ? '' : 'none';
-    });
+    const shown = new Set(items.slice(start, start + PER));
+    cards.forEach(c => { c.style.display = shown.has(c) ? '' : 'none'; });
+    if(pc <= 1){ pager.hidden = true; return; }
+    pager.hidden = false;
     buildPager(pc);
+  }
+  function render(){
+    syncKwButtons();
+    const q = query();
+    if(q) showSearch(q); else showPage();
   }
 
   function buildPager(pc){
@@ -665,33 +692,36 @@ document.addEventListener('DOMContentLoaded', () => {
     pager.appendChild(mk('다음 »', page + 1, false, page >= pc));
   }
 
+  function pushUrl(){
+    const qs = kw ? '?kw=' + encodeURIComponent(kw) : '';
+    history.pushState(null, '', location.pathname + qs + (page > 1 ? '#page=' + page : ''));
+  }
   function goTo(p){
-    p = Math.min(Math.max(1, p), pageCount());
-    const url = location.pathname + location.search + (p > 1 ? '#page=' + p : '');
-    history.pushState(null, '', url);
-    page = p;
+    page = Math.min(Math.max(1, p), pageCount());
+    pushUrl();
     showPage();
     scrollTop();
   }
+  kwBtns.forEach(b => b.addEventListener('click', () => {
+    kw = b.dataset.kw;
+    page = 1;
+    pushUrl();
+    render();
+  }));
 
   /* 입력값 유무에 따라 지우기(X) 버튼 표시/숨김 */
   function syncClear(){
     if(clearBtn) clearBtn.hidden = !(input && input.value.length);
   }
-  /* 검색어를 비우고 전체 목록으로 복귀 */
+  /* 검색어를 비우고 목록으로 복귀 (선택한 키워드는 유지) */
   function clearSearch(focus){
     if(input){ input.value = ''; if(focus) input.focus(); }
     syncClear();
-    showPage();
+    render();
   }
 
   if(input){
-    input.addEventListener('input', () => {
-      const q = query();
-      if(q) showSearch(q);
-      else showPage();               // 비우면 원래 페이지네이션 상태로 복귀
-      syncClear();
-    });
+    input.addEventListener('input', () => { render(); syncClear(); });
     /* 모바일 키보드의 '검색/완료'(Enter)로 키보드 내림 (form이 아니므로 직접 blur) */
     input.addEventListener('keydown', e => {
       if(e.key === 'Enter'){ e.preventDefault(); input.blur(); }
@@ -706,18 +736,21 @@ document.addEventListener('DOMContentLoaded', () => {
     goBtn.addEventListener('click', () => { if(input) input.blur(); });
   }
   if(reset){
-    reset.addEventListener('click', () => clearSearch(true));
+    /* 결과 없음 → 검색어와 키워드를 모두 풀고 전체 목록으로 */
+    reset.addEventListener('click', () => { kw = ''; page = 1; pushUrl(); clearSearch(true); });
   }
   window.addEventListener('popstate', () => {   // 뒤로/앞으로 가기
     if(input) input.value = '';
     syncClear();
-    page = readHash();
-    showPage();
+    readState();
+    render();
     scrollTop();
   });
 
-  page = readHash();
-  showPage();
+  readState();
+  render();
+  /* 가이드 본문의 키워드 링크로 들어온 경우 목록 위치로 이동 */
+  if(kw && kwBar) kwBar.scrollIntoView({ block: 'start' });
 });
 
 /* 결과 명세서(.slip)를 2배 해상도 PNG로 저장: saveSlipImage('#res-pay .slip', '월급노트-연차수당.png') */
@@ -804,3 +837,64 @@ function initCarousel(root){
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.gcarousel').forEach(initCarousel);
 });
+
+/* ── 푸터 저작권 연도: 해가 바뀌면 "© 2026–2027"처럼 자동으로 늘린다 (HTML은 2026 고정) ── */
+document.addEventListener('DOMContentLoaded', () => {
+  const now = new Date().getFullYear();
+  if(now <= 2026) return;
+  document.querySelectorAll('footer').forEach(f => {
+    const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
+    for(let n = w.nextNode(); n; n = w.nextNode()){
+      if(n.nodeValue.includes('© 2026')){ n.nodeValue = n.nodeValue.replace('© 2026', '© 2026–' + now); break; }
+    }
+  });
+});
+
+/* ── 입력 범위 검사 (모든 계산기 공통) ────────────────────────────────
+   계산 버튼(onclick="calc…")을 누르면, 계산 함수보다 먼저(capture 단계) 같은 카드 안의
+   보이는 입력칸을 검사한다. 범위를 벗어나면 계산을 막고 안내만 띄운다.
+   - number 칸: HTML 의 min/max 속성 (예: 1일 소정근로시간 1~8, 주 근무시간 1~52)
+   - 금액 칸: 시급은 100만 원, 그 밖의 금액은 100억 원까지
+   ★ 상한이 없을 때 시급 9,999억 원 같은 값이 그대로 계산돼 "7,991,999,999,992,008원" 같은
+     결과가 나왔다. 계산이 틀린 건 아니지만 입력 실수를 그대로 결과로 보여 주는 셈이었다. */
+function inputLabel(el){
+  const lab = el.id && document.querySelector('label[for="' + el.id + '"]');
+  if(!lab) return '입력값';
+  const c = lab.cloneNode(true);
+  c.querySelectorAll('.hint').forEach(h => h.remove());
+  return c.textContent.trim().replace(/\s+/g, ' ');
+}
+/* 받침에 맞는 조사: josa('시급','이','가') → '시급이', josa('연봉','은','는') → '연봉은' */
+function josa(word, withFinal, withoutFinal){
+  const hangul = [...word].reverse().find(ch => ch >= '가' && ch <= '힣');
+  const hasFinal = hangul ? (hangul.charCodeAt(0) - 0xAC00) % 28 !== 0 : false;
+  return word + (hasFinal ? withFinal : withoutFinal);
+}
+function rangeError(scope){
+  const visible = el => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+  for(const el of scope.querySelectorAll('input')){
+    if(!visible(el) || el.value === '') continue;
+    const name = inputLabel(el);
+    if(el.type === 'number'){
+      const v = Number(el.value);
+      if(Number.isNaN(v)) return name + '에 숫자를 입력해 주세요.';
+      const min = el.min !== '' ? Number(el.min) : null, max = el.max !== '' ? Number(el.max) : null;
+      if((min !== null && v < min) || (max !== null && v > max)){
+        const topic = josa(name, '은', '는');
+        if(min !== null && max !== null) return topic + ' ' + min + '~' + max + ' 사이로 입력해 주세요.';
+        return min !== null ? topic + ' ' + min + ' 이상으로 입력해 주세요.' : topic + ' ' + max + ' 이하로 입력해 주세요.';
+      }
+    } else if(el.classList.contains('money')){
+      const v = Number(el.value.replace(/[^0-9]/g, '')) || 0;
+      const cap = /시급/.test(name) ? 1000000 : 10000000000;
+      if(v > cap) return josa(name, '이', '가') + ' 너무 큽니다. ' + fmt(cap) + '원 이하로 입력해 주세요.';
+    }
+  }
+  return '';
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest && e.target.closest('button[onclick^="calc"]');
+  if(!btn) return;
+  const msg = rangeError(btn.closest('.card') || document);
+  if(msg){ e.stopImmediatePropagation(); e.preventDefault(); alert(msg); }
+}, true);
