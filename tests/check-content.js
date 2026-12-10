@@ -107,5 +107,19 @@ for (const f of files) {
   }
 }
 
+/* ── 6. 근거 및 출처 — FAQ 가 있는 페이지(계산기·가이드)는 공식 출처와 확인일을 단다 ──
+   출처 링크가 하나도 없던 것이 신뢰도 점검(2026-12)에서 가장 큰 공백이었다.
+   외부 링크는 새 창 + rel="noopener". 확인일이 없으면 링크가 언제 맞았는지 알 수 없다. */
+for (const f of files) {
+  const h = read(f);
+  if (!h.includes('자주 묻는 질문</h2>')) continue;
+  const m = /<section class="sources">([\s\S]*?)<\/section>/.exec(h);
+  if (!m) { bad(f + ' — 근거 및 출처 섹션 없음'); continue; }
+  const links = [...m[1].matchAll(/<a href="(https:\/\/[^"]+)"([^>]*)>/g)];
+  if (!links.length) bad(f + ' — 근거 및 출처에 외부 링크 없음');
+  for (const [, u, attr] of links) if (!/target="_blank"/.test(attr) || !/rel="noopener"/.test(attr)) bad(f + ' — 출처 링크에 target/rel 누락: ' + u);
+  if (!/\d{4}년 \d{1,2}월 \d{1,2}일/.test(m[1])) bad(f + ' — 근거 및 출처에 확인일 없음');
+}
+
 console.log(fail ? '\n문제 ' + fail + '건 (' + files.length + '개 파일)' : '검사 통과 — 문제 0건 (' + files.length + '개 파일)');
 process.exit(fail ? 1 : 0);

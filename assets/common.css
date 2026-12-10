@@ -157,6 +157,12 @@ button.yr:hover{background:var(--ok-bg)}
 .note{margin-top:14px;font-size:13px;color:var(--sub);padding:12px 14px;border-radius:4px;background:var(--ok-bg)}
 .note.warn{background:var(--warn-bg);color:#8C3A30}
 .note.ok{background:#EDF6EE;color:#2F6B3C}
+/* 근거 및 출처 — 공식 법령·기관 링크 (계산기·가이드 FAQ 아래) */
+.sources ul{list-style:none;padding:0;margin:0}
+.sources li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sources li:last-child{border-bottom:0}
+.sources li a{color:var(--navy);text-underline-offset:3px}
+.sources li span{color:var(--sub);font-size:12.5px;margin-left:6px;white-space:nowrap}
 
 /* 결과 하단 버튼 나란히 (결과 복사 + 링크 복사 + 이미지 저장) */
 .btnrow{display:flex;gap:10px;flex-wrap:wrap}
